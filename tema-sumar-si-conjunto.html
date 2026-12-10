@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Función SUMAR.SI.CONJUNTO | Manual de Excel — Rubén Alberto Ramírez</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: #ffffff;
+            padding: 15px 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-nav {
+            padding: 8px 14px;
+            background-color: #f1f5f9;
+            color: #2563eb;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .btn-nav:hover {
+            background-color: #2563eb;
+            color: #ffffff;
+        }
+
+        .content-card {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            margin-bottom: 30px;
+        }
+
+        .badge-class {
+            display: inline-block;
+            background-color: #dbeafe;
+            color: #1e40af;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: 26px;
+            color: #0f172a;
+            margin-bottom: 20px;
+        }
+
+        .section-block {
+            margin-bottom: 30px;
+        }
+
+        .section-block h2 {
+            font-size: 18px;
+            color: #2563eb;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #eff6ff;
+            padding-bottom: 5px;
+        }
+
+        .section-block p {
+            font-size: 15px;
+            color: #334155;
+            margin-bottom: 10px;
+        }
+
+        .syntax-code {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 14px 18px;
+            border-radius: 8px;
+            font-family: Consolas, Monaco, monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            margin: 12px 0;
+        }
+
+        .excel-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            margin-bottom: 14px;
+            font-size: 14px;
+        }
+
+        .excel-table th, .excel-table td {
+            border: 1px solid #cbd5e1;
+            padding: 8px 12px;
+            text-align: left;
+        }
+
+        .excel-table th {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            font-weight: 600;
+        }
+
+        .excel-table tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .level-tag {
+            display: inline-block;
+            background: #e2e8f0;
+            color: #0f172a;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 4px;
+            margin-top: 14px;
+            margin-bottom: 6px;
+        }
+
+        .practice-box {
+            background-color: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #16a34a;
+        }
+
+        .practice-box h3 {
+            color: #166534;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .practice-box p {
+            color: #15803d;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .btn-download {
+            display: inline-block;
+            padding: 9px 16px;
+            background-color: #16a34a;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-right: 8px;
+            margin-top: 6px;
+        }
+
+        .btn-download:hover {
+            background-color: #15803d;
+        }
+
+        .whatsapp-banner {
+            text-align: center;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 30px;
+        }
+
+        .btn-ws {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 20px;
+            background-color: #16a34a;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="nav-buttons">
+                <a href="manual.html" class="btn-nav">← Volver al Manual</a>
+                <a href="manual-pdf.html" class="btn-nav">📄 Abrir Pizarra / PDF</a>
+            </div>
+            <div class="nav-buttons">
+                <a href="index.html" class="btn-nav">Inicio</a>
+            </div>
+        </header>
+
+        <article class="content-card">
+            <span class="badge-class">Clase 1 · Análisis de Datos</span>
+            <h1>Función SUMAR.SI.CONJUNTO</h1>
+
+            <section class="section-block">
+                <h2>💡 ¿Para qué sirve?</h2>
+                <p>Permite sumar importes o cantidades de una planilla <strong>únicamente cuando se cumplen varias condiciones al mismo tiempo</strong>.</p>
+                <p>En la práctica diaria reemplaza el filtrado manual lento: sirve para calcular ventas por sucursal y medio de pago en comercio, controlar órdenes de pago vencidas por área en administración o conciliar movimientos bancarios entre dos fechas.</p>
+            </section>
+
+            <section class="section-block">
+                <h2>🧩 Sintaxis</h2>
+                <div class="syntax-code">=SUMAR.SI.CONJUNTO(rango_suma; rango_criterio1; criterio1; [rango_criterio2; criterio2]; ...)</div>
+                <p><strong>1. rango_suma:</strong> La columna numérica que querés sumar (va siempre primero).</p>
+                <p><strong>2. rango_criterio1:</strong> La columna donde Excel busca la primera condición.</p>
+                <p><strong>3. criterio1:</strong> La condición exacta (texto entre comillas, número o operador como <code>"&gt;=15"</code>).</p>
+            </section>
+
+            <section class="section-block">
+                <h2>📝 3 Ejemplos Progresivos</h2>
+
+                <span class="level-tag">Nivel 1 · Básico (Comercio)</span>
+                <p>Calcular el total vendido en la sucursal <strong>Centro</strong> en el rubro <strong>Electrónica</strong>:</p>
+                <table class="excel-table">
+                    <thead>
+                        <tr>
+                            <th>Sucursal (B)</th>
+                            <th>Rubro (D)</th>
+                            <th>Importe (E)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Centro</td><td>Electrónica</td><td>$ 450.000</td></tr>
+                        <tr><td>Centro</td><td>Hogar</td><td>$ 220.000</td></tr>
+                        <tr><td>Centro</td><td>Electrónica</td><td>$ 390.000</td></tr>
+                    </tbody>
+                </table>
+                <div class="syntax-code">=SUMAR.SI.CONJUNTO(E2:E13; B2:B13; "Centro"; D2:D13; "Electrónica")</div>
+
+                <span class="level-tag">Nivel 2 · Intermedio (Administración)</span>
+                <p>Sumar facturas <strong>Impagas</strong> del área <strong>Operaciones</strong> con <strong>15 días o más de mora</strong>:</p>
+                <div class="syntax-code">=SUMAR.SI.CONJUNTO(F2:F11; D2:D11; "Impaga"; C2:C11; "Operaciones"; E2:E11; "&gt;=15")</div>
+
+                <span class="level-tag">Nivel 3 · Avanzado (Bancos)</span>
+                <p>Sumar movimientos de <strong>Transferencia</strong> en estado <strong>Acreditada</strong> entre dos fechas ubicadas en las celdas <code>I1</code> (Desde) e <code>I2</code> (Hasta):</p>
+                <div class="syntax-code">=SUMAR.SI.CONJUNTO(F2:F13; C2:C13; "Transferencia"; E2:E13; "Acreditada"; A2:A13; "&gt;="&amp;I1; A2:A13; "&lt;="&amp;I2)</div>
+            </section>
+
+            <section class="practice-box">
+                <h3>✏️ Desafío y Material Descargable</h3>
+                <p>Descargá el libro de práctica con las tres pestañas de ejercicios (Comercio, Administración y Bancos) y la guía gráfica en PDF para resolverlo paso a paso.</p>
+                <a href="Clase_01_SUMAR_SI_CONJUNTO.xlsx" class="btn-download" download>📊 Descargar Libro Excel (.xlsx)</a>
+                <a href="manual-pdf.html" class="btn-download" style="background-color:#2563eb;">📄 Ver en Pizarra Interactiva</a>
+            </section>
+        </article>
+
+        <div class="whatsapp-banner">
+            <p><strong>¿Tenés dudas con algún ejercicio?</strong> Escribime directamente para resolverlo juntos.</p>
+            <a href="https://wa.me/549TU_NUMERO_AQUI" class="btn-ws" target="_blank">Consultá por WhatsApp</a>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 - Rubén Alberto Ramírez | Trelew, Chubut</p>
+        </footer>
+    </div>
+
+</body>
+</html>
