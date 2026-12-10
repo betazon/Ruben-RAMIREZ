@@ -473,8 +473,7 @@
       <div id="sidebarList"></div>
 
       <div class="sidebar-footer">
-        <a href="manual.html" class="side-link">← Volver a Manual de Excel</a>
-        <a href="index.html" class="side-link">Inicio</a>
+        <a href="index.html" class="side-link">← Volver al Inicio</a>
       </div>
     </aside>
 
@@ -508,7 +507,7 @@
         argumentos: [
           { arg: "rango_suma", desc: "Columna numérica que querés sumar (va PRIMERO, a diferencia de SUMAR.SI)." },
           { arg: "rango_criterio1", desc: "Columna donde se evalúa la primera condición." },
-          { arg: "criterio1", desc: "Condición: texto entre comillas, celda o operador como \">=1000\"." }
+          { arg: "criterio1", desc: 'Condición: texto entre comillas, celda o operador como ">=1000".' }
         ],
         trampaComun: "Si todos los rangos no tienen la misma cantidad de filas, Excel devuelve #¡VALOR! y si los números vienen como texto, no los suma.",
         ejemplos: [
@@ -552,12 +551,12 @@
             ],
             formula: '=SUMAR.SI.CONJUNTO(D2:D5; B2:B5; "Crédito"; C2:C5; "Conciliado"; A2:A5; ">="&G2; A2:A5; "<="&H2)',
             resultado: "$ 710.000 (si G2=05/03/2026 y H2=20/03/2026)",
-            explicacion: "Usa la columna Fecha dos veces con \">=\" y \"<=\" unidos con & a celdas de fecha."
+            explicacion: 'Usa la columna Fecha dos veces con ">=" y "<=" unidos con & a celdas de fecha.'
           }
         ],
         ejercicio: {
           consigna: "En una planilla de caja de comercio, tenés Sucursal en B2:B20, Rubro en C2:C20 y Total Venta en D2:D20. Calculá cuánto se vendió en Sucursal 'Norte' del rubro 'Ferretería'.",
-          pista: "El primer argumento es la columna que sumás (D2:D20). Luego van dos pares: B2:B20 con \"Norte\" y C2:C20 con \"Ferretería\".",
+          pista: 'El primer argumento es la columna que sumás (D2:D20). Luego van dos pares: B2:B20 con "Norte" y C2:C20 con "Ferretería".',
           solucion: '=SUMAR.SI.CONJUNTO(D2:D20; B2:B20; "Norte"; C2:C20; "Ferretería")'
         }
       },
@@ -601,7 +600,7 @@
             ],
             formula: '=CONTAR.SI.CONJUNTO(B2:B5; "<>Anulada"; C2:C5; ">100000")',
             resultado: "2 facturas (FC-201 y FC-203)",
-            explicacion: "El operador \"<>\" excluye facturas anuladas y \">100000\" filtra por monto."
+            explicacion: 'El operador "<>" excluye facturas anuladas y ">100000" filtra por monto.'
           },
           {
             nivel: "Nivel 3 · Avanzado (Bancos)",
@@ -612,13 +611,13 @@
               ["TX-02", "07200412...", "$ 85.000"],
               ["TX-03", "01700991...", "$ 150.000"]
             ],
-            formula: '=CONTAR.SI.CONJUNTO($B$2:$B$4; B2; $C$2:$C$4; C2)',
+            formula: "=CONTAR.SI.CONJUNTO($B$2:$B$4; B2; $C$2:$C$4; C2)",
             resultado: "2 en TX-01 y TX-03",
             explicacion: "Cualquier valor mayor a 1 alerta una posible operación duplicada."
           }
         ],
         ejercicio: {
-          consigna: "En un listado de débitos (A2:D50), contá cuántos rechazos (Estado en C2:C50 = \"Rechazado\") ocurrieron por \"Fondos Insuficientes\" (Motivo en D2:D50).",
+          consigna: 'En un listado de débitos (A2:D50), contá cuántos rechazos (Estado en C2:C50 = "Rechazado") ocurrieron por "Fondos Insuficientes" (Motivo en D2:D50).',
           pista: "Completá dos pares de criterios sobre las columnas C y D.",
           solucion: '=CONTAR.SI.CONJUNTO(C2:C50; "Rechazado"; D2:D50; "Fondos Insuficientes")'
         }
@@ -634,7 +633,7 @@
           { arg: "valor_buscado", desc: "Lo que querés encontrar (ej. código en A2)." },
           { arg: "matriz_busqueda", desc: "Columna donde buscás ese valor." },
           { arg: "matriz_devuelta", desc: "Columna de la que querés traer el resultado." },
-          { arg: "si_no_se_encuentra", desc: "Texto amigable (ej. \"No encontrado\") si no existe el dato." }
+          { arg: "si_no_se_encuentra", desc: 'Texto amigable (ej. "No encontrado") si no existe el dato.' }
         ],
         trampaComun: "Si hay códigos repetidos en la tabla de referencia, BUSCARX devuelve el primero que encuentra; conviene validar códigos únicos.",
         ejemplos: [
@@ -671,13 +670,13 @@
               ["OP-881", "$ 145.000", "Registrado"],
               ["OP-882", "$ 320.000", "Registrado"]
             ],
-            formula: '=BUSCARX(A2; Tabla_Interna[Nro_Op]; Tabla_Interna[Importe]; 0)',
+            formula: "=BUSCARX(A2; Tabla_Interna[Nro_Op]; Tabla_Interna[Importe]; 0)",
             resultado: "Importe registrado o 0",
             explicacion: "Permite comparar directamente el importe del banco contra el registro interno."
           }
         ],
         ejercicio: {
-          consigna: "Tenés N° de Factura en A2:A50 y Cliente en D2:D50. En la celda G2 ingresás un N° de Factura. Escribí una fórmula que traiga el Cliente y muestre \"Factura inexistente\" si no aparece.",
+          consigna: 'Tenés N° de Factura en A2:A50 y Cliente en D2:D50. En la celda G2 ingresás un N° de Factura. Escribí una fórmula que traiga el Cliente y muestre "Factura inexistente" si no aparece.',
           pista: "Completá el cuarto argumento opcional de BUSCARX con el texto entre comillas.",
           solucion: '=BUSCARX(G2; A2:A50; D2:D50; "Factura inexistente")'
         }
@@ -737,213 +736,5 @@
           }
         ],
         ejercicio: {
-          consigna: "En una planilla de cobranzas, Estado está en C2 y Días Vencido en D2. Mostrá \"Reclamar\" si Estado es \"Vencida\" Y Días Vencido es mayor a 15; de lo contrario mostrá \"Al día\".",
-          pista: "Usá SI con Y adentro: Y(C2=\"Vencida\"; D2>15).",
-          solucion: '=SI(Y(C2="Vencida"; D2>15); "Reclamar"; "Al día")'
-        }
-      },
-      {
-        id: "que-es-una-celda",
-        grupo: "Fundamentos de Planilla",
-        nivel: "Básico",
-        titulo: "¿Qué es una celda?",
-        paraQueSirve: "Explica la unidad básica de toda planilla de cálculo: el casillero donde se cruzan una columna y una fila para guardar texto, números o fórmulas.",
-        sintaxis: "Referencia de celda = [Letra de Columna][Número de Fila] (ej: A1, C2)",
-        argumentos: [
-          { arg: "Columna", desc: "Franja vertical identificada con letras (A, B, C...)." },
-          { arg: "Fila", desc: "Franja horizontal identificada con números (1, 2, 3...)." },
-          { arg: "Contenido", desc: "Puede ser texto, valor numérico o una fórmula que empieza con '='." }
-        ],
-        trampaComun: "Mezclar varios datos distintos en una misma celda en vez de separar cada campo en su propia columna.",
-        ejemplos: [
-          {
-            nivel: "Nivel 1 · Básico (Administración)",
-            contexto: "Mesa de entrada con un dato por celda.",
-            columnas: ["N° Expediente", "Iniciador", "Monto"],
-            filas: [
-              ["EXP-001/2026", "María González", "$ 15.000"]
-            ],
-            formula: "=C2",
-            resultado: "$ 15.000",
-            explicacion: "Cada columna guarda un tipo de información distinto para poder ordenar o calcular después."
-          }
-        ],
-        ejercicio: {
-          consigna: "En una hoja en blanco, hacé clic en cualquier celda vacía, escribí tu nombre y presioná Enter para confirmar el dato.",
-          pista: "Al presionar Enter, el cursor baja automáticamente a la fila siguiente.",
-          solucion: "Celda confirmada con Enter (ej. en A1)."
-        }
-      }
-    ];
-
-    let activeTopicId = CLASES[0].id;
-    let activeMode = "explicacion";
-    let activeExampleIdx = 0;
-
-    const sidebarList = document.getElementById("sidebarList");
-    const boardContainer = document.getElementById("boardContainer");
-    const topicSearch = document.getElementById("topicSearch");
-    const sidebar = document.getElementById("sidebar");
-
-    function getActiveTopic() {
-      return CLASES.find(c => c.id === activeTopicId) || CLASES[0];
-    }
-
-    function renderSidebar(filterText = "") {
-      const q = filterText.trim().toLowerCase();
-      const filtered = CLASES.filter(c =>
-        c.titulo.toLowerCase().includes(q) ||
-        c.grupo.toLowerCase().includes(q) ||
-        c.paraQueSirve.toLowerCase().includes(q)
-      );
-
-      const groups = [...new Set(filtered.map(c => c.grupo))];
-      sidebarList.innerHTML = "";
-
-      if (groups.length === 0) {
-        sidebarList.innerHTML = '<p style="font-size:12px;color:var(--muted);padding:8px;">Sin coincidencias.</p>';
-        return;
-      }
-
-      groups.forEach(group => {
-        const gTitle = document.createElement("div");
-        gTitle.className = "topic-group-title";
-        gTitle.textContent = group;
-        sidebarList.appendChild(gTitle);
-
-        filtered.filter(c => c.grupo === group).forEach(topic => {
-          const btn = document.createElement("button");
-          btn.className = "topic-btn" + (topic.id === activeTopicId ? " active" : "");
-          btn.innerHTML = `<span>${topic.titulo}</span><span class="topic-pill">${topic.nivel}</span>`;
-          btn.addEventListener("click", () => {
-            activeTopicId = topic.id;
-            activeExampleIdx = 0;
-            renderSidebar(topicSearch.value);
-            renderBoard();
-            sidebar.classList.remove("open");
-          });
-          sidebarList.appendChild(btn);
-        });
-      });
-    }
-
-    function renderBoard() {
-      const topic = getActiveTopic();
-
-      let bodyHtml = `
-        <div class="board-card">
-          <div class="lesson-header">
-            <div>
-              <span class="badge">${topic.grupo} · ${topic.nivel}</span>
-              <h1 class="lesson-title">${topic.titulo}</h1>
-            </div>
-          </div>
-
-          <div class="para-que-sirve">
-            <strong>¿Para qué sirve?</strong>
-            ${topic.paraQueSirve}
-          </div>
-      `;
-
-      if (activeMode === "explicacion") {
-        bodyHtml += `
-          <h3 style="font-size:15px;margin-bottom:6px;">Sintaxis</h3>
-          <div class="syntax-box">${topic.sintaxis}</div>
-          <div class="arg-list">
-            ${topic.argumentos.map(a => `
-              <div class="arg-item">
-                <code>${a.arg}</code>
-                <p style="margin-top:4px;color:var(--muted);">${a.desc}</p>
-              </div>
-            `).join("")}
-          </div>
-          <div class="trap-box">
-            <strong>Error frecuente en datos reales:</strong> ${topic.trampaComun}
-          </div>
-        `;
-      } else if (activeMode === "ejemplo") {
-        const ex = topic.ejemplos[activeExampleIdx] || topic.ejemplos[0];
-        bodyHtml += `
-          <div class="level-bar">
-            ${topic.ejemplos.map((item, idx) => `
-              <button class="level-btn ${idx === activeExampleIdx ? "active" : ""}" data-ex-idx="${idx}">
-                ${item.nivel}
-              </button>
-            `).join("")}
-          </div>
-          <p style="font-size:14px;margin-bottom:8px;"><strong>Caso:</strong> ${ex.contexto}</p>
-          <table class="data-grid">
-            <thead>
-              <tr>${ex.columnas.map(col => `<th>${col}</th>`).join("")}</tr>
-            </thead>
-            <tbody>
-              ${ex.filas.map(row => `
-                <tr>${row.map(cell => `<td>${cell}</td>`).join("")}</tr>
-              `).join("")}
-            </tbody>
-          </table>
-          <div class="syntax-box">${ex.formula}</div>
-          <p style="font-size:13px;"><strong>Resultado esperado:</strong> ${ex.resultado}</p>
-          <p style="font-size:13px;color:var(--muted);margin-top:4px;">${ex.explicacion}</p>
-        `;
-      } else if (activeMode === "ejercicio") {
-        bodyHtml += `
-          <div class="exercise-box">
-            <h3 style="font-size:15px;color:#14532d;margin-bottom:6px;">Consigna práctica</h3>
-            <p style="font-size:14px;">${topic.ejercicio.consigna}</p>
-            <button class="btn-mini" id="btnShowHint">Ver pista</button>
-            <button class="btn-mini" id="btnShowSolution">Ver fórmula resuelta</button>
-            <div class="hidden-panel" id="panelHint">
-              <strong>Pista:</strong> ${topic.ejercicio.pista}
-            </div>
-            <div class="hidden-panel" id="panelSolution">
-              <strong>Solución:</strong> <code>${topic.ejercicio.solucion}</code>
-            </div>
-          </div>
-        `;
-      }
-
-      bodyHtml += `</div>`;
-      boardContainer.innerHTML = bodyHtml;
-
-      document.querySelectorAll(".level-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          activeExampleIdx = Number(btn.getAttribute("data-ex-idx"));
-          renderBoard();
-        });
-      });
-
-      const btnHint = document.getElementById("btnShowHint");
-      const btnSol = document.getElementById("btnShowSolution");
-      if (btnHint) {
-        btnHint.addEventListener("click", () => {
-          const p = document.getElementById("panelHint");
-          p.style.display = p.style.display === "block" ? "none" : "block";
-        });
-      }
-      if (btnSol) {
-        btnSol.addEventListener("click", () => {
-          const p = document.getElementById("panelSolution");
-          p.style.display = p.style.display === "block" ? "none" : "block";
-        });
-      }
-    }
-
-    document.querySelectorAll(".mode-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeMode = btn.getAttribute("data-mode");
-        renderBoard();
-      });
-    });
-
-    topicSearch.addEventListener("input", (e) => renderSidebar(e.target.value));
-    document.getElementById("printPdfBtn").addEventListener("click", () => window.print());
-    document.getElementById("toggleNavBtn").addEventListener("click", () => sidebar.classList.toggle("open"));
-
-    renderSidebar();
-    renderBoard();
-  </script>
-</body>
-</html>
+          consigna: 'En una planilla de cobranzas, Estado está en C2 y Días Vencido en D2. Mostrá "Reclamar" si Estado es "Vencida" Y Días Vencido es mayor a 15; de lo contrario mostrá "Al día".',
+          pista: 'Usá SI con Y adentro: Y(C2="Vencida"; D2>15).',
