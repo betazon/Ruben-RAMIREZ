@@ -1,1 +1,10 @@
-
+[
+  {
+    "id": "buscarv-basico",
+    "grupo": "Búsqueda y Cruces",
+    "nivel": "Básico",
+    "titulo": "BUSCARV",
+    "paraQueSirve": "Busca un dato en la primera columna de una tabla y devuelve un valor de otra columna a su derecha.",
+    "paginaHtml": "temas/buscarv.html"
+  }
+]
