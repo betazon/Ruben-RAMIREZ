@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pizarra Excel Aplicado · SUMAR.SI.CONJUNTO y Temas 1 al 4</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            excel: {
+              DEFAULT: '#107c41',
+              dark: '#0b5a2f',
+              light: '#f0fdf4',
+              border: '#bbf7d0'
+            },
+            tech: {
+              DEFAULT: '#1d4ed8',
+              light: '#eff6ff',
+              border: '#bfdbfe'
+            },
+            slateboard: {
+              900: '#0f172a',
+              800: '#1e293b',
+              700: '#334155'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .sidebar-scroll::-webkit-scrollbar-thumb { background: #334155; }
+    #print-sheet { display: none; }
+
+    @media print {
+      @page { size: A4 portrait; margin: 12mm 14mm; }
+      body { background: #ffffff !important; color: #0f172a !important; margin: 0 !important; padding: 0 !important; }
+      #app-shell, #toast-container { display: none !important; }
+      #print-sheet { display: block !important; width: 100%; }
+      .print-avoid-break { break-inside: avoid; page-break-inside: avoid; }
+      table { border-collapse: collapse; width: 100%; }
+      th, td { border: 1px solid #cbd5e1; padding: 5px 8px; text-align: left; }
+      th {
+        background-color: #0f172a !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .badge-print {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-200 selection:text-emerald-950">
+
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <div id="app-shell" class="flex h-screen overflow-hidden">
+    <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-30 hidden lg:hidden"></div>
+
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-72 bg-slateboard-900 text-slate-100 flex flex-col border-r border-slate-800 transform -translate-x-full transition-transform duration-200 ease-out lg:static lg:translate-x-0 shrink-0">
+      <div class="p-4 border-b border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-excel flex items-center justify-center text-white font-mono font-bold text-lg shadow-md shadow-emerald-950/50">
+            fx
+          </div>
+          <div>
+            <h1 class="font-bold text-sm tracking-tight text-white leading-tight">Pizarra Excel Aplicado</h1>
+            <p class="text-[11px] text-slate-400 font-medium">Comercio · Admin · Bancos</p>
+          </div>
+        </div>
+        <button onclick="toggleSidebar(false)" class="lg:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800" aria-label="Cerrar menú">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-3 border-b border-slate-800/80">
+        <div class="relative">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
+          </svg>
+          <input
+            id="topic-search"
+            type="text"
+            placeholder="Buscar tema o función..."
+            oninput="handleSearch(this.value)"
+            class="w-full bg-slateboard-800 text-sm text-white placeholder-slate-400 pl-9 pr-8 py-2 rounded-lg border border-slate-700 focus:outline-none focus:border-excel focus:ring-1 focus:ring-excel transition"
+          />
+          <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs font-bold px-1">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <nav id="sidebar-nav" class="flex-1 overflow-y-auto sidebar-scroll p-3 space-y-4"></nav>
+
+      <div class="p-3 border-t border-slate-800 bg-slate-950/40 text-[11px] text-slate-400 space-y-2">
+        <a href="index.html" class="block w-full text-center py-1.5 px-3 rounded-lg bg-slateboard-800 hover:bg-slate-700 text-slate-200 font-semibold transition">
+          ← Volver al Inicio
+        </a>
+        <div class="flex items-center justify-between pt-1">
+          <span>Atajos:</span>
+          <div class="flex gap-1 font-mono text-[10px]">
+            <kbd class="px-1.5 py-0.5 bg-slate-800 border border-slate-700 rounded text-slate-200">Alt+1</kbd>
+            <kbd class="px-1.5 py-0.5 bg-slate-800 border border-slate-700 rounded text-slate-200">2</kbd>
+            <kbd class="px-1.5 py-0.5 bg-slate-800 border border-slate-700 rounded text-slate-200">3</kbd>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+      <header class="bg-white border-b border-slate-200 px-4 lg:px-6 py-3 shrink-0 shadow-2xs z-20">
+        <div class="max-w-6xl mx-auto flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <button onclick="toggleSidebar(true)" class="lg:hidden p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100" aria-label="Abrir menú">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+              </button>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2 mb-0.5">
+                  <span id="topbar-module-badge" class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-50 text-excel border border-emerald-200">
+                    Tema 1
+                  </span>
+                  <span id="topbar-areas-badge" class="text-xs text-slate-500 font-medium truncate">
+                    Comercio · Administración · Bancos
+                  </span>
+                </div>
+                <div class="flex items-baseline gap-2.5 flex-wrap">
+                  <h2 id="topbar-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight font-mono">
+                    SUMAR.SI.CONJUNTO
+                  </h2>
+                  <span id="topbar-en-name" class="text-xs font-mono text-slate-400">
+                    (EN: SUMIFS)
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <button onclick="generateStudentPDF()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slateboard-900 hover:bg-slate-800 active:scale-[0.99] text-white text-sm font-semibold shadow-sm transition cursor-pointer shrink-0">
+              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+              </svg>
+              <span>Generar PDF para Alumnos</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2 pt-1 overflow-x-auto" role="tablist">
+            <button id="tab-explicacion" onclick="setActiveTab('explicacion')" role="tab" class="tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition cursor-pointer border">
+              <span class="w-5 h-5 rounded-md flex items-center justify-center text-xs font-mono bg-emerald-600 text-white">1</span>
+              <span>Explicación</span>
+            </button>
+
+            <button id="tab-ejemplo" onclick="setActiveTab('ejemplo')" role="tab" class="tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition cursor-pointer border">
+              <span class="w-5 h-5 rounded-md flex items-center justify-center text-xs font-mono bg-blue-600 text-white">2</span>
+              <span>Ejemplo</span>
+            </button>
+
+            <button id="tab-ejercicio" onclick="setActiveTab('ejercicio')" role="tab" class="tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition cursor-pointer border">
+              <span class="w-5 h-5 rounded-md flex items-center justify-center text-xs font-mono bg-amber-600 text-white">3</span>
+              <span>Ejercicio</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main id="board-container" class="flex-1 overflow-y-auto p-4 lg:p-6">
+        <div id="board-content" class="max-w-6xl mx-auto pb-12"></div>
+      </main>
+    </div>
+  </div>
+
+  <div id="print-sheet"></div>
+
+  <script>
+    // 4 Temas configurados: Tema 1 (SUMAR.SI.CONJUNTO), Tema 2 (CONTAR.SI.CONJUNTO),
+    // Tema 3 (BUSCARX) y Tema 4 (SI + Y / O).
+    const CURRICULUM_DATA = [
+      {
+        moduleId: "mod-1",
+        moduleTitle: "Temas 1 y 2 · Agregación y Control",
+        topics: [
+          {
+            id: "sumar-si-conjunto",
+            badgeLabel: "Tema 1",
+            title: "SUMAR.SI.CONJUNTO",
+            enName: "SUMIFS",
+            areas: "Comercio · Administración · Bancos",
+            shortDesc: "Suma importes que cumplen múltiples condiciones simultáneas.",
+            excelFileName: "Tema_01_SUMAR_SI_CONJUNTO.xlsx",
+            purpose: "Totaliza importes que cumplen varias condiciones simultáneas (lógica \"Y\"). En la práctica diaria reemplaza filtros manuales y sumas a mano para obtener ventas por sucursal y vendedor, gastos por centro de costo y mes, o acreditaciones bancarias por tipo de operación y período.",
+            syntax: {
+              formula: "=SUMAR.SI.CONJUNTO(rango_suma; rango_criterios1; criterio1; [rango_criterios2; criterio2]; ...)",
+              arguments: [
+                { name: "rango_suma", required: true, color: "emerald", desc: "Columna numérica a sumar (Importe, Venta, Saldo). Va siempre en primer lugar." },
+                { name: "rango_criterios1", required: true, color: "blue", desc: "Columna donde Excel evalúa la primera condición (Sucursal, Estado, Fecha)." },
+                { name: "criterio1", required: true, color: "blue", desc: "Valor exacto, referencia de celda o expresión entre comillas (ej: \"Centro\", I3, \">50000\")." },
+                { name: "[rango_criterios2; criterio2]", required: false, color: "amber", desc: "Pares adicionales (hasta 127). Todos los rangos deben tener exactamente la misma cantidad de filas." }
+              ]
+            },
+            diagnosticMatrix: [
+              { phrase: "\"Cuánto se vendió / gastó / cobró...\"", action: "Usar función de suma condicional (SUMAR.SI.CONJUNTO), no contar registros." },
+              { phrase: "\"...cumpliendo A y además B\"", action: "Agregar pares de rango_criterio ; criterio dentro de la misma función." },
+              { phrase: "\"...entre el 05/03 y el 22/03\"", action: "Repetir la columna Fecha dos veces: una con \">=\"&inicio y otra con \"<=\"&fin." },
+              { phrase: "\"...que contenga la palabra...\"", action: "Usar comodines asterisco alrededor del texto: \"*Solutions*\"." }
+            ],
+            classicTrap: "Error #VALOR! o resultado 0: Si rango_suma va de E2:E13 y un criterio va de B2:B14, Excel devuelve #VALOR! por distinto tamaño de rango. Si devuelve 0 habiendo datos, revisá espacios ocultos en los textos o fechas importadas como texto desde el homebanking.",
+            examples: [
+              {
+                level: 1,
+                levelLabel: "Nivel 1 · Básico",
+                sector: "Comercio · Ventas Minoristas",
+                problem: "Calcular el total vendido por la sucursal \"Centro\" en el rubro \"Electrónica\" sobre una planilla diaria de mostrador.",
+                tableHeaders: ["Fecha (A)", "Sucursal (B)", "Vendedor (C)", "Rubro (D)", "Importe (E)"],
+                tableRows: [
+                  ["02/03/2026", "Centro", "Gómez", "Electrónica", "$ 450.000"],
+                  ["02/03/2026", "Norte", "Pérez", "Hogar", "$ 180.000"],
+                  ["03/03/2026", "Centro", "Gómez", "Hogar", "$ 220.000"],
+                  ["05/03/2026", "Centro", "Gómez", "Electrónica", "$ 390.000"],
+                  ["10/03/2026", "Centro", "Gómez", "Electrónica", "$ 310.000"]
+                ],
+                formula: '=SUMAR.SI.CONJUNTO(E2:E13; B2:B13; "Centro"; D2:D13; "Electrónica")',
+                resultPreview: "$ 1.630.000 (sobre las 12 filas del libro)",
+                explanation: "Primero indicamos la columna de plata (E2:E13). Luego armamos dos pares: buscamos \"Centro\" en Sucursal (B2:B13) y \"Electrónica\" en Rubro (D2:D13). Solo suma las filas que cumplen ambas cosas a la vez."
+              },
+              {
+                level: 2,
+                levelLabel: "Nivel 2 · Intermedio",
+                sector: "Administración · Cuentas a Pagar",
+                problem: "Obtener el total de deuda de facturas \"Impaga\" del área \"Operaciones\" que tengan 15 días o más de mora.",
+                tableHeaders: ["Comprobante (A)", "Proveedor (B)", "Área (C)", "Estado (D)", "Mora (E)", "Importe (F)"],
+                tableRows: [
+                  ["FC-001", "Logística Sur", "Operaciones", "Impaga", "15", "$ 85.000"],
+                  ["FC-003", "Tech Solutions", "Sistemas", "Impaga", "32", "$ 190.000"],
+                  ["FC-004", "Logística Sur", "Operaciones", "Impaga", "5", "$ 38.000"],
+                  ["FC-007", "Mantenimiento AR", "Operaciones", "Impaga", "22", "$ 95.000"],
+                  ["FC-010", "Logística Sur", "Operaciones", "Pagada", "0", "$ 74.000"]
+                ],
+                formula: '=SUMAR.SI.CONJUNTO(F2:F11; D2:D11; "Impaga"; C2:C11; "Operaciones"; E2:E11; ">=15")',
+                resultPreview: "$ 180.000 (FC-001 + FC-007)",
+                explanation: "Se encadenan 3 condiciones. Fijate que en el criterio numérico \">=15\", el operador mayor o igual va encerrado entre comillas junto con el número."
+              },
+              {
+                level: 3,
+                levelLabel: "Nivel 3 · Avanzado",
+                sector: "Bancos · Conciliación de Movimientos",
+                problem: "Conciliar el monto total de operaciones según un panel de filtros dinámicos en celdas: Tipo en I3, Estado en I4, Fecha Desde en I1 (05/03/2026) y Fecha Hasta en I2 (22/03/2026).",
+                tableHeaders: ["Fecha (A)", "Nro_Op (B)", "Tipo (C)", "Canal (D)", "Estado (E)", "Monto (F)"],
+                tableRows: [
+                  ["01/03/2026", "9001", "Transferencia", "HomeBanking", "Acreditada", "$ 350.000"],
+                  ["05/03/2026", "9003", "Transferencia", "App", "Acreditada", "$ 480.000"],
+                  ["10/03/2026", "9005", "Transferencia", "HomeBanking", "Pendiente", "$ 210.000"],
+                  ["12/03/2026", "9006", "Transferencia", "App", "Acreditada", "$ 620.000"],
+                  ["18/03/2026", "9008", "Transferencia", "HomeBanking", "Acreditada", "$ 510.000"],
+                  ["22/03/2026", "9010", "Transferencia", "App", "Acreditada", "$ 390.000"]
+                ],
+                formula: '=SUMAR.SI.CONJUNTO(F2:F13; C2:C13; I3; E2:E13; I4; A2:A13; ">="&I1; A2:A13; "<="&I2)',
+                resultPreview: "$ 2.000.000",
+                explanation: "Para filtrar entre dos fechas dinámicas usamos la columna Fecha (A2:A13) dos veces. El símbolo & (ampersand) une el operador entre comillas (\">=\") con la referencia de celda (I1)."
+              }
+            ],
+            exercises: [
+              {
+                id: "ex-1-1",
+                levelLabel: "Desafío 1 · Comercio (Ej_1_Basico)",
+                prompt: "En la tabla de ventas (A1:E13), calculá el total vendido por el vendedor \"Gómez\" (columna C) exclusivamente en la sucursal \"Centro\" (columna B). La columna Importe está en E2:E13.",
+                hint: "Identificá primero el rango a sumar (E2:E13). Después necesitás dos pares de criterios: uno para Vendedor (C2:C13) y otro para Sucursal (B2:B13).",
+                solutionFormula: '=SUMAR.SI.CONJUNTO(E2:E13; C2:C13; "Gómez"; B2:B13; "Centro")',
+                expectedValue: "1370000",
+                expectedDisplay: "$ 1.370.000"
+              },
+              {
+                id: "ex-1-2",
+                levelLabel: "Desafío 2 · Administración (Ej_2_Intermedio)",
+                prompt: "En la tabla de Cuentas a Pagar (A1:F11), obtené el importe total (F2:F11) de las facturas cuyo estado (D2:D11) sea \"Pagada\" y el nombre del proveedor (B2:B11) contenga la palabra \"Solutions\".",
+                hint: "Para buscar una palabra dentro de un texto más largo (como \"Tech Solutions\"), rodeá la palabra con asteriscos: \"*Solutions*\".",
+                solutionFormula: '=SUMAR.SI.CONJUNTO(F2:F11; D2:D11; "Pagada"; B2:B11; "*Solutions*")',
+                expectedValue: "115000",
+                expectedDisplay: "$ 115.000"
+              },
+              {
+                id: "ex-1-3",
+                levelLabel: "Desafío 3 · Bancos (Ej_3_Avanzado)",
+                prompt: "Sobre el extracto bancario (A1:F13), calculá el monto (F2:F13) de los \"Cheque\" (C2:C13) en estado \"Acreditada\" (E2:E13) emitidos a partir del 15/03/2026 inclusive (celda H1).",
+                hint: "Tenés tres criterios: Tipo = \"Cheque\", Estado = \"Acreditada\" y Fecha >= H1 (recordá concatenar con \">=\"&H1).",
+                solutionFormula: '=SUMAR.SI.CONJUNTO(F2:F13; C2:C13; "Cheque"; E2:E13; "Acreditada"; A2:A13; ">="&H1)',
+                expectedValue: "465000",
+                expectedDisplay: "$ 465.000"
+              }
+            ]
+          },
+          {
+            id: "contar-si-conjunto",
+            badgeLabel: "Tema 2",
+            title: "CONTAR.SI.CONJUNTO",
+            enName: "COUNTIFS",
+            areas: "Bancos · Auditoría · Operaciones",
+            shortDesc: "Cuenta cantidad de registros u operaciones que cumplen varios criterios.",
+            excelFileName: "Tema_02_CONTAR_SI_CONJUNTO.xlsx",
+            purpose: "Cuenta cuántas filas o transacciones cumplen simultáneamente múltiples condiciones. Es clave en auditoría bancaria, control de calidad de carga, frecuencia de compras por cliente y detección de operaciones duplicadas o sospechosas.",
+            syntax: {
+              formula: "=CONTAR.SI.CONJUNTO(rango_criterios1; criterio1; [rango_criterios2; criterio2]; ...)",
+              arguments: [
+                { name: "rango_criterios1", required: true, color: "blue", desc: "Primera columna donde Excel busca la condición. A diferencia de SUMAR.SI.CONJUNTO, acá no hay rango de suma." },
+                { name: "criterio1", required: true, color: "blue", desc: "Condición que deben cumplir las celdas del primer rango (texto, número, fecha o celda)." },
+                { name: "[rango_criterios2; criterio2]", required: false, color: "amber", desc: "Pares adicionales de columna y condición. Todos los rangos deben tener la misma longitud." }
+              ]
+            },
+            diagnosticMatrix: [
+              { phrase: "\"Cuántas operaciones / facturas / clientes...\"", action: "Usar CONTAR.SI.CONJUNTO (devuelve cantidad de casos, no importes)." },
+              { phrase: "\"Detectar comprobantes duplicados\"", action: "Contar usando la columna comprobante como rango y la celda actual como criterio (>1 = duplicado)." },
+              { phrase: "\"Operaciones distintas de 'Anulada'\"", action: "Usar el operador distinto entre comillas: \"<>Anulada\"." }
+            ],
+            classicTrap: "Confundir CONTAR con SUMAR: Si ponés la columna de importes adentro, CONTAR.SI.CONJUNTO va a contar cuántas celdas cumplen el criterio (ej: 4 operaciones), nunca va a sumar sus pesos.",
+            examples: [
+              {
+                level: 1,
+                levelLabel: "Nivel 1 · Básico",
+                sector: "Comercio · Atención al Cliente",
+                problem: "Contar cuántos pedidos entregó la sucursal \"Norte\" mediante \"Envío Domicilio\".",
+                tableHeaders: ["Pedido (A)", "Sucursal (B)", "Entrega (C)", "Monto (D)"],
+                tableRows: [
+                  ["P-101", "Norte", "Envío Domicilio", "$ 45.000"],
+                  ["P-102", "Norte", "Retiro Local", "$ 22.000"],
+                  ["P-103", "Sur", "Envío Domicilio", "$ 61.000"],
+                  ["P-104", "Norte", "Envío Domicilio", "$ 38.000"]
+                ],
+                formula: '=CONTAR.SI.CONJUNTO(B2:B5; "Norte"; C2:C5; "Envío Domicilio")',
+                resultPreview: "2 pedidos",
+                explanation: "Evalúa fila por fila dónde B es \"Norte\" y C es \"Envío Domicilio\", devolviendo el recuento exacto (2)."
+              },
+              {
+                level: 2,
+                levelLabel: "Nivel 2 · Intermedio",
+                sector: "Administración · Control de Vencimientos",
+                problem: "Contar cuántas facturas activas (estado distinto de \"Anulada\") superan los $100.000.",
+                tableHeaders: ["Factura (A)", "Estado (B)", "Importe (C)"],
+                tableRows: [
+                  ["FC-201", "Pendiente", "$ 140.000"],
+                  ["FC-202", "Anulada", "$ 250.000"],
+                  ["FC-203", "Pagada", "$ 115.000"],
+                  ["FC-204", "Pendiente", "$ 80.000"]
+                ],
+                formula: '=CONTAR.SI.CONJUNTO(B2:B5; "<>Anulada"; C2:C5; ">100000")',
+                resultPreview: "2 facturas (FC-201 y FC-203)",
+                explanation: "El operador \"<>\" significa 'distinto de'. Permite excluir facturas anuladas aunque superen el monto."
+              },
+              {
+                level: 3,
+                levelLabel: "Nivel 3 · Avanzado",
+                sector: "Bancos · Auditoría de Duplicados",
+                problem: "Detectar si un mismo CBU destino (B2:B6) recibió el mismo importe exacto (C2:C6) más de una vez en el día.",
+                tableHeaders: ["ID_Tx (A)", "CBU_Destino (B)", "Importe (C)", "Alertas (D)"],
+                tableRows: [
+                  ["TX-01", "01700991...", "$ 150.000", "2 (Duplicado)"],
+                  ["TX-02", "07200412...", "$ 85.000", "1 (OK)"],
+                  ["TX-03", "01700991...", "$ 150.000", "2 (Duplicado)"],
+                  ["TX-04", "01700991...", "$ 90.000", "1 (OK)"]
+                ],
+                formula: '=CONTAR.SI.CONJUNTO($B$2:$B$6; B2; $C$2:$C$6; C2)',
+                resultPreview: "Devuelve 2 en TX-01 y TX-03",
+                explanation: "Al fijar los rangos con $ y comparar contra la fila actual (B2 y C2), cualquier resultado mayor a 1 marca una transferencia potencialmente duplicada."
+              }
+            ],
+            exercises: [
+              {
+                id: "ex-2-1",
+                levelLabel: "Desafío 1 · Bancos · Rechazos",
+                prompt: "En un listado de débitos (A2:D50), contá cuántos rechazos (Estado en C2:C50 = \"Rechazado\") ocurrieron por \"Fondos Insuficientes\" (Motivo en D2:D50).",
+                hint: "Necesitás dos pares de criterios sobre las columnas C y D.",
+                solutionFormula: '=CONTAR.SI.CONJUNTO(C2:C50; "Rechazado"; D2:D50; "Fondos Insuficientes")',
+                expectedValue: "14",
+                expectedDisplay: "14 operaciones"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        moduleId: "mod-2",
+        moduleTitle: "Tema 3 · Búsqueda y Cruces",
+        topics: [
+          {
+            id: "buscarx",
+            badgeLabel: "Tema 3",
+            title: "BUSCARX",
+            enName: "XLOOKUP",
+            areas: "Comercio · Bancos · Conciliación",
+            shortDesc: "Cruza tablas, trae precios o concilia comprobantes sin límite de dirección.",
+            excelFileName: "Tema_03_BUSCARX.xlsx",
+            purpose: "Busca un código, CUIT o número de comprobante en una columna y devuelve el dato asociado desde cualquier otra columna (a la derecha o a la izquierda), manejando automáticamente los casos no encontrados sin necesidad de anidar SI.ERROR.",
+            syntax: {
+              formula: "=BUSCARX(valor_buscado; matriz_buscada; matriz_devuelta; [si_no_se_encuentra]; [modo_coincidencia])",
+              arguments: [
+                { name: "valor_buscado", required: true, color: "emerald", desc: "El dato clave que tenés en tu planilla actual (SKU, CUIT, Nro de Cheque)." },
+                { name: "matriz_buscada", required: true, color: "blue", desc: "La columna única donde Excel va a buscar ese código." },
+                { name: "matriz_devuelta", required: true, color: "blue", desc: "La columna única que contiene el dato que querés traer (Precio, Razón Social, Estado)." },
+                { name: "[si_no_se_encuentra]", required: false, color: "amber", desc: "Texto o valor a mostrar si el código no existe (ej: \"Sin Registrar\" o 0). Evita el error #N/A." }
+              ]
+            },
+            diagnosticMatrix: [
+              { phrase: "\"Traer el precio / cliente / estado desde otra tabla\"", action: "Usar BUSCARX apuntando a la columna clave y la columna resultado." },
+              { phrase: "\"El código está a la derecha del dato que necesito\"", action: "BUSCARX funciona igual hacia izquierda o derecha (reemplaza INDICE+COINCIDIR)." },
+              { phrase: "\"Si no figura en el extracto, mostrar 'Falta Conciliar'\"", action: "Completar el 4to argumento [si_no_se_encuentra] con \"Falta Conciliar\"." }
+            ],
+            classicTrap: "Mismatch de tipos (Número vs Texto): Si en el sistema el código de producto '0045' está guardado como texto y en tu planilla como número 45, BUSCARX devolverá 'No encontrado'. Revisá siempre el triángulo verde en la esquina de la celda.",
+            examples: [
+              {
+                level: 1,
+                levelLabel: "Nivel 1 · Básico",
+                sector: "Comercio · Lista de Precios",
+                problem: "Traer el precio unitario de un SKU desde el maestro de artículos.",
+                tableHeaders: ["SKU (A)", "Descripción (B)", "Precio Lista (C)"],
+                tableRows: [
+                  ["ART-10", "Teclado Mecánico", "$ 65.000"],
+                  ["ART-20", "Mouse Inalámbrico", "$ 28.000"],
+                  ["ART-30", "Monitor 24\"", "$ 210.000"]
+                ],
+                formula: '=BUSCARX(E2; $A$2:$A$4; $C$2:$C$4; "SKU Inexistente")',
+                resultPreview: "$ 28.000 (si E2 = ART-20)",
+                explanation: "Busca el código de E2 en la columna A y devuelve la misma fila de la columna C. Si no existe, muestra un mensaje claro."
+              },
+              {
+                level: 2,
+                levelLabel: "Nivel 2 · Intermedio",
+                sector: "Administración · Búsqueda hacia la izquierda",
+                problem: "Obtener el Legajo del empleado (columna A) buscando por su número de CUIL (columna D).",
+                tableHeaders: ["Legajo (A)", "Apellido (B)", "Sector (C)", "CUIL (D)"],
+                tableRows: [
+                  ["1045", "Fernández", "Tesorería", "20-31456789-3"],
+                  ["1046", "Sosa", "Compras", "27-29876543-1"]
+                ],
+                formula: '=BUSCARX(G2; $D$2:$D$3; $A$2:$A$3; "No activo")',
+                resultPreview: "1046",
+                explanation: "Con BUSCARV esto era imposible sin reordenar columnas. Con BUSCARX simplemente seleccionás D como búsqueda y A como devolución."
+              },
+              {
+                level: 3,
+                levelLabel: "Nivel 3 · Avanzado",
+                sector: "Bancos · Conciliación de Cheques",
+                problem: "Verificar si los cheques emitidos en contabilidad (A2) ya figuran debitados en el extracto bancario (Hoja Banco) y traer la fecha de débito.",
+                tableHeaders: ["Nro_Cheque (Banco!B)", "Fecha_Debito (Banco!A)", "Importe (Banco!D)"],
+                tableRows: [
+                  ["448901", "12/03/2026", "$ 320.000"],
+                  ["448902", "14/03/2026", "$ 150.000"]
+                ],
+                formula: '=BUSCARX(A2; Banco!$B$2:$B$200; Banco!$A$2:$A$200; "Pendiente de cobro")',
+                resultPreview: "12/03/2026 o 'Pendiente de cobro'",
+                explanation: "Cruza ambas tablas por número de cheque. Si el proveedor aún no depositó el cheque, el 4to argumento informa automáticamente el estado pendiente."
+              }
+            ],
+            exercises: [
+              {
+                id: "ex-3-1",
+                levelLabel: "Desafío 1 · Comercio · Cruce de Clientes",
+                prompt: "Tenés el CUIT del cliente en celda B2 y la tabla maestra en Hoja 'Clientes' con CUIT en A2:A100 y Condición IVA en D2:D100. Escribí la fórmula para traer la Condición IVA o mostrar \"Cliente Nuevo\" si no existe.",
+                hint: "Usá BUSCARX con 4 argumentos: celda B2, columna de CUIT, columna de Condición IVA y el texto entre comillas.",
+                solutionFormula: '=BUSCARX(B2; Clientes!$A$2:$A$100; Clientes!$D$2:$D$100; "Cliente Nuevo")',
+                expectedValue: "Responsable Inscripto",
+                expectedDisplay: "Responsable Inscripto"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        moduleId: "mod-3",
+        moduleTitle: "Tema 4 · Lógica y Reglas de Negocio",
+        topics: [
+          {
+            id: "si-y-o",
+            badgeLabel: "Tema 4",
+            title: "SI + Y / O",
+            enName: "IF + AND / OR",
+            areas: "Bancos · Riesgo Crediticio · Comisiones",
+            shortDesc: "Automatiza decisiones de negocio, alertas y aprobación de créditos.",
+            excelFileName: "Tema_04_SI_Y_O.xlsx",
+            purpose: "Evalúa condiciones lógicas en una fila y toma decisiones automáticas: aprobar o rechazar una línea de crédito según scoring y antigüedad, disparar alertas de reposición de stock o liquidar bonos comerciales.",
+            syntax: {
+              formula: "=SI(Y(condición1; condición2); valor_si_verdadero; valor_si_falso)",
+              arguments: [
+                { name: "Y(...) / O(...)", required: true, color: "blue", desc: "Y exige que TODAS las condiciones se cumplan. O exige que AL MENOS UNA se cumpla." },
+                { name: "valor_si_verdadero", required: true, color: "emerald", desc: "Resultado, cálculo o etiqueta si se cumple la regla (ej: \"Aprobado\", B2*0,05)." },
+                { name: "valor_si_falso", required: true, color: "amber", desc: "Resultado alternativo si la prueba lógica no se cumple (ej: \"Revisión Manual\", 0)." }
+              ]
+            },
+            diagnosticMatrix: [
+              { phrase: "\"Si cumple X y además cumple Y, entonces...\"", action: "Anidar Y() dentro del primer argumento de SI()." },
+              { phrase: "\"Si ocurre X o bien ocurre Y, entonces...\"", action: "Anidar O() dentro del primer argumento de SI()." },
+              { phrase: "\"Calcular comisión del 3% solo si supera la meta\"", action: "Poner la multiplicación B2*0,03 directamente en valor_si_verdadero (sin comillas)." }
+            ],
+            classicTrap: "Poner fórmulas o números entre comillas: Si escribís \"0\" o \"B2*0,05\" entre comillas, Excel lo convierte en texto y después no vas a poder sumar esa columna con SUMA o Tablas Dinámicas.",
+            examples: [
+              {
+                level: 1,
+                levelLabel: "Nivel 1 · Básico",
+                sector: "Comercio · Alerta de Stock",
+                problem: "Marcar \"REPONER\" cuando el stock actual (B2) sea menor o igual al stock mínimo (C2).",
+                tableHeaders: ["Producto (A)", "Stock Actual (B)", "Mínimo (C)", "Estado (D)"],
+                tableRows: [
+                  ["Tóner Negro", "4", "10", "REPONER"],
+                  ["Resma A4", "45", "20", "OK"]
+                ],
+                formula: '=SI(B2<=C2; "REPONER"; "OK")',
+                resultPreview: "REPONER",
+                explanation: "Compara dos celdas de la misma fila y devuelve una alerta visual inmediata."
+              },
+              {
+                level: 2,
+                levelLabel: "Nivel 2 · Intermedio",
+                sector: "Comercio · Liquidación de Bonos",
+                problem: "Otorgar un bono del 5% sobre ventas (B2) solo si el vendedor superó $1.000.000 Y tuvo menos de 2 reclamos (C2).",
+                tableHeaders: ["Vendedor (A)", "Ventas (B)", "Reclamos (C)", "Bono (D)"],
+                tableRows: [
+                  ["Gómez", "$ 1.400.000", "0", "$ 70.000"],
+                  ["Pérez", "$ 1.250.000", "3", "$ 0"]
+                ],
+                formula: '=SI(Y(B2>1000000; C2<2); B2*0,05; 0)',
+                resultPreview: "$ 70.000 para Gómez / $ 0 para Pérez",
+                explanation: "Pérez superó la meta de ventas, pero falló en los reclamos. Como usamos Y(), debe cumplir ambas reglas."
+              },
+              {
+                level: 3,
+                levelLabel: "Nivel 3 · Avanzado",
+                sector: "Bancos · Pre-aprobación Crediticia",
+                problem: "Aprobar automáticamente un préstamo si el Scoring (B2) es >= 700 Y la relación cuota/ingreso (C2) es <= 0,30; de lo contrario enviar a \"Comité\".",
+                tableHeaders: ["Cliente (A)", "Scoring (B)", "Rel_Cuota (C)", "Dictamen (D)"],
+                tableRows: [
+                  ["Empresa Alfa", "745", "24%", "Aprobado"],
+                  ["Empresa Beta", "680", "22%", "Comité"]
+                ],
+                formula: '=SI(Y(B2>=700; C2<=0,3); "Aprobado"; "Comité")',
+                resultPreview: "Aprobado / Comité",
+                explanation: "Traduce directamente una política de riesgo bancario en una regla auditable fila por fila."
+              }
+            ],
+            exercises: [
+              {
+                id: "ex-4-1",
+                levelLabel: "Desafío 1 · Bancos · Alerta de Cuenta",
+                prompt: "Marcá \"BLOQUEAR\" si el saldo disponible (B2) es menor a 0 O si la cuenta tiene más de 60 días sin movimientos (C2>60). Caso contrario mostrar \"ACTIVA\".",
+                hint: "Como alcanza con que pase una de las dos situaciones, usá O(B2<0; C2>60) como prueba lógica del SI.",
+                solutionFormula: '=SI(O(B2<0; C2>60); "BLOQUEAR"; "ACTIVA")',
+                expectedValue: "BLOQUEAR",
+                expectedDisplay: "BLOQUEAR"
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    let state = {
+      activeTopicId: "sumar-si-conjunto",
+      activeTab: "explicacion",
+      selectedExampleLevel: 1,
+      searchQuery: "",
+      collapsedModules: {},
+      revealedHints: {},
+      revealedSolutions: {},
+      userAnswers: {}
+    };
+
+    function getActiveContext() {
+      for (const mod of CURRICULUM_DATA) {
+        const topic = mod.topics.find(t => t.id === state.activeTopicId);
+        if (topic) return { module: mod, topic };
+      }
+      return { module: CURRICULUM_DATA[0], topic: CURRICULUM_DATA[0].topics[0] };
+    }
+
+    function renderSidebar() {
+      const nav = document.getElementById("sidebar-nav");
+      const query = state.searchQuery.trim().toLowerCase();
+      let html = "";
+      let totalMatches = 0;
+
+      CURRICULUM_DATA.forEach(mod => {
+        const filteredTopics = mod.topics.filter(t => {
+          if (!query) return true;
+          return (
+            t.title.toLowerCase().includes(query) ||
+            t.enName.toLowerCase().includes(query) ||
+            t.badgeLabel.toLowerCase().includes(query) ||
+            t.areas.toLowerCase().includes(query) ||
+            t.shortDesc.toLowerCase().includes(query)
+          );
+        });
+
+        if (filteredTopics.length === 0) return;
+        totalMatches += filteredTopics.length;
+
+        const isCollapsed = !query && !!state.collapsedModules[mod.moduleId];
+
+        html += `
+          <div class="space-y-1">
+            <button onclick="toggleModule('${mod.moduleId}')" class="w-full flex items-center justify-between px-2 py-1.5 text-left text-[11px] font-bold uppercase tracking-wider text-slate-400 hover:text-slate-200 transition cursor-pointer">
+              <span>${escapeHtml(mod.moduleTitle)}</span>
+              <svg class="w-3.5 h-3.5 transition-transform ${isCollapsed ? '-rotate-90' : ''}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div class="${isCollapsed ? 'hidden' : 'space-y-1'}">
+              ${filteredTopics.map(topic => {
+                const isActive = topic.id === state.activeTopicId;
+                return `
+                  <button onclick="selectTopic('${topic.id}')" class="w-full text-left px-3 py-2.5 rounded-xl transition cursor-pointer flex flex-col gap-0.5 border ${
+                    isActive
+                      ? 'bg-excel/20 border-excel text-white shadow-xs'
+                      : 'bg-transparent border-transparent text-slate-300 hover:bg-slateboard-800 hover:text-white'
+                  }">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-mono font-bold text-xs ${isActive ? 'text-emerald-300' : 'text-slate-100'}">${escapeHtml(topic.badgeLabel)} · ${escapeHtml(topic.title)}</span>
+                      ${isActive ? '<span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>' : ''}
+                    </div>
+                    <span class="text-[11px] text-slate-400 line-clamp-1">${escapeHtml(topic.shortDesc)}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      });
+
+      if (totalMatches === 0) {
+        html = `<div class="p-4 text-center text-slate-400 text-xs bg-slateboard-800/50 rounded-xl border border-slate-800">No encontramos temas con <strong>"${escapeHtml(state.searchQuery)}"</strong>.</div>`;
+      }
+
+      nav.innerHTML = html;
+    }
+
+    function renderTopbar() {
+      const { topic } = getActiveContext();
+      document.getElementById("topbar-module-badge").textContent = topic.badgeLabel;
+      document.getElementById("topbar-areas-badge").textContent = topic.areas;
+      document.getElementById("topbar-title").textContent = topic.title;
+      document.getElementById("topbar-en-name").textContent = `(EN: ${topic.enName})`;
+
+      ["explicacion", "ejemplo", "ejercicio"].forEach(tab => {
+        const btn = document.getElementById(`tab-${tab}`);
+        const isActive = state.activeTab === tab;
+        btn.className = isActive
+          ? "tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition cursor-pointer border bg-slateboard-900 text-white border-slateboard-900 shadow-xs"
+          : "tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer border bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100";
+      });
+    }
+
+    function renderBoard() {
+      const { topic } = getActiveContext();
+      const container = document.getElementById("board-content");
+      if (state.activeTab === "explicacion") container.innerHTML = renderExplicacionView(topic);
+      else if (state.activeTab === "ejemplo") container.innerHTML = renderEjemploView(topic);
+      else if (state.activeTab === "ejercicio") container.innerHTML = renderEjercicioView(topic);
+    }
+
+    function renderExplicacionView(topic) {
+      return `
+        <div class="space-y-6">
+          <section class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+            <div class="px-5 py-3.5 bg-excel-light border-b border-excel-border flex items-center gap-2.5">
+              <span class="w-2.5 h-6 rounded-full bg-excel"></span>
+              <h3 class="font-bold text-slate-900 text-base">¿Para qué sirve en la práctica?</h3>
+            </div>
+            <div class="p-5">
+              <p class="text-slate-700 text-base sm:text-lg leading-relaxed font-medium">${escapeHtml(topic.purpose)}</p>
+            </div>
+          </section>
+
+          <section class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+            <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-6 rounded-full bg-tech"></span>
+                <h3 class="font-bold text-slate-900 text-base">Sintaxis visual y argumentos</h3>
+              </div>
+              <button onclick="copyFormulaText('${escapeAttr(topic.syntax.formula)}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-semibold transition cursor-pointer">
+                <span>Copiar sintaxis</span>
+              </button>
+            </div>
+            <div class="p-5 space-y-4">
+              <div class="p-4 rounded-xl bg-slateboard-900 text-emerald-300 font-mono text-sm sm:text-base font-semibold overflow-x-auto border border-slate-800 shadow-inner">
+                ${escapeHtml(topic.syntax.formula)}
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                ${topic.syntax.arguments.map(arg => {
+                  const styleClass = arg.color === 'emerald'
+                    ? 'bg-emerald-50/70 border-emerald-200'
+                    : arg.color === 'blue'
+                    ? 'bg-blue-50/70 border-blue-200'
+                    : 'bg-amber-50/70 border-amber-200';
+                  const pillClass = arg.required ? 'bg-slate-900 text-white' : 'bg-amber-200 text-amber-950';
+                  return `
+                    <div class="p-3.5 rounded-xl border ${styleClass} flex flex-col justify-between gap-2">
+                      <div class="flex items-center justify-between gap-2">
+                        <code class="font-mono font-bold text-sm text-slate-900">${escapeHtml(arg.name)}</code>
+                        <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md ${pillClass}">
+                          ${arg.required ? 'Obligatorio' : 'Opcional'}
+                        </span>
+                      </div>
+                      <p class="text-xs sm:text-sm text-slate-700 leading-snug">${escapeHtml(arg.desc)}</p>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          </section>
+
+          <section class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+            <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center gap-2.5">
+              <span class="w-2.5 h-6 rounded-full bg-slate-800"></span>
+              <h3 class="font-bold text-slate-900 text-base">Guía de diagnóstico: ¿Cómo descubrir cuándo aplicarla?</h3>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-100/80 border-b border-slate-200 text-xs uppercase tracking-wider text-slate-600">
+                    <th class="py-3 px-5 font-bold w-5/12">Si la consigna o tu jefe dice...</th>
+                    <th class="py-3 px-5 font-bold w-7/12">Qué tenés que aplicar en Excel</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 text-sm">
+                  ${topic.diagnosticMatrix.map(row => `
+                    <tr class="hover:bg-slate-50/80">
+                      <td class="py-3 px-5 font-medium text-slate-800 italic">${escapeHtml(row.phrase)}</td>
+                      <td class="py-3 px-5 text-slate-700 font-medium">${escapeHtml(row.action)}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="rounded-2xl bg-amber-50 border border-amber-300 p-4 sm:p-5 flex items-start gap-3.5 shadow-2xs">
+            <div class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 font-bold text-lg">!</div>
+            <div>
+              <h4 class="font-bold text-amber-950 text-sm sm:text-base mb-1">Trampa clásica en datos reales (oficina, comercio y bancos)</h4>
+              <p class="text-xs sm:text-sm text-amber-900 leading-relaxed">${escapeHtml(topic.classicTrap)}</p>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderEjemploView(topic) {
+      const levels = topic.examples;
+      const showAll = state.selectedExampleLevel === "all";
+      const visibleExamples = showAll ? levels : levels.filter(e => e.level === state.selectedExampleLevel);
+
+      return `
+        <div class="space-y-5">
+          <div class="bg-white p-2 rounded-2xl border border-slate-200 flex flex-wrap items-center justify-between gap-2 shadow-2xs">
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${levels.map(ex => {
+                const active = state.selectedExampleLevel === ex.level;
+                return `
+                  <button onclick="setExampleLevel(${ex.level})" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
+                    active ? 'bg-tech text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  }">
+                    ${escapeHtml(ex.levelLabel)}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+            <button onclick="setExampleLevel('all')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer border ${
+              showAll ? 'bg-slateboard-900 text-white border-slateboard-900' : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-50'
+            }">
+              Ver los 3 niveles juntos
+            </button>
+          </div>
+
+          <div class="space-y-6">
+            ${visibleExamples.map(ex => `
+              <article class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+                <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5">
+                    <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wide ${
+                      ex.level === 1 ? 'bg-emerald-100 text-emerald-900' :
+                      ex.level === 2 ? 'bg-blue-100 text-blue-900' : 'bg-amber-100 text-amber-900'
+                    }">${escapeHtml(ex.levelLabel)}</span>
+                    <span class="font-bold text-slate-800 text-sm">${escapeHtml(ex.sector)}</span>
+                  </div>
+                  <span class="text-xs font-mono font-semibold text-excel bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">
+                    Resultado: ${escapeHtml(ex.resultPreview)}
+                  </span>
+                </div>
+
+                <div class="p-5 space-y-5">
+                  <div>
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Problema de negocio</div>
+                    <p class="text-slate-800 font-semibold text-sm sm:text-base leading-snug">${escapeHtml(ex.problem)}</p>
+                  </div>
+
+                  <div class="border border-slate-200 rounded-xl overflow-hidden">
+                    <div class="bg-slate-100 px-3 py-1.5 border-b border-slate-200 flex items-center justify-between">
+                      <span class="text-[11px] font-mono font-bold text-slate-500">MUESTRA DE DATOS EN EXCEL</span>
+                      <span class="text-[11px] text-slate-400">Encabezados con letra de columna</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                      <table class="w-full text-left border-collapse text-xs sm:text-sm font-mono">
+                        <thead>
+                          <tr class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                            ${ex.tableHeaders.map(h => `<th class="py-2 px-3 font-bold whitespace-nowrap">${escapeHtml(h)}</th>`).join("")}
+                          </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-slate-700">
+                          ${ex.tableRows.map(row => `
+                            <tr class="hover:bg-emerald-50/40">
+                              ${row.map(cell => `<td class="py-2 px-3 whitespace-nowrap">${escapeHtml(cell)}</td>`).join("")}
+                            </tr>
+                          `).join("")}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                      <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Fórmula exacta en español</span>
+                      <button onclick="copyFormulaText('${escapeAttr(ex.formula)}')" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-excel border border-emerald-200 text-xs font-bold transition cursor-pointer">
+                        <span>Copiar fórmula</span>
+                      </button>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slateboard-900 text-emerald-300 font-mono text-xs sm:text-sm font-semibold overflow-x-auto">
+                      ${escapeHtml(ex.formula)}
+                    </div>
+                  </div>
+
+                  <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200 text-xs sm:text-sm text-slate-800 leading-relaxed">
+                    <strong class="text-tech font-bold">Cómo funciona en criollo:</strong> ${escapeHtml(ex.explanation)}
+                  </div>
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderEjercicioView(topic) {
+      return `
+        <div class="space-y-5">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 shadow-2xs">
+            <div class="space-y-1">
+              <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-excel">
+                <span>Práctica Guiada</span>
+                <span>·</span>
+                <span class="font-mono">${escapeHtml(topic.excelFileName)}</span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-base sm:text-lg">Resolución de consignas sin ver la fórmula</h3>
+              <p class="text-xs sm:text-sm text-slate-600">Leé cada caso, deducí qué argumentos necesitás y verificá tu resultado antes de abrir la solución.</p>
+            </div>
+            <button onclick="downloadWorkbookSpec()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-excel hover:bg-excel-dark text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer shrink-0">
+              <span>Descargar Plantilla CSV/Datos</span>
+            </button>
+          </div>
+
+          <div class="space-y-4">
+            ${topic.exercises.map((ex, idx) => {
+              const showHint = !!state.revealedHints[ex.id];
+              const showSol = !!state.revealedSolutions[ex.id];
+              const userVal = state.userAnswers[ex.id] || "";
+              const evalStatus = evaluateUserAnswer(ex, userVal);
+
+              return `
+                <article class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+                  <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
+                    <span class="font-bold text-sm text-slate-900">${escapeHtml(ex.levelLabel)}</span>
+                    <span class="text-xs font-mono text-slate-500">Ejercicio #${idx + 1}</span>
+                  </div>
+
+                  <div class="p-5 space-y-4">
+                    <p class="text-slate-800 text-sm sm:text-base font-medium leading-relaxed">${escapeHtml(ex.prompt)}</p>
+
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                      <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">
+                        Autoevaluación rápida (pegá tu resultado numérico o tu fórmula)
+                      </label>
+                      <div class="flex flex-col sm:flex-row gap-2">
+                        <input
+                          type="text"
+                          value="${escapeAttr(userVal)}"
+                          oninput="updateUserAnswer('${ex.id}', this.value)"
+                          placeholder="Ej: ${escapeAttr(ex.expectedValue)} o =${topic.title}(...)"
+                          class="flex-1 bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-mono text-slate-900 focus:outline-none focus:border-excel focus:ring-1 focus:ring-excel"
+                        />
+                        ${evalStatus ? `
+                          <div class="inline-flex items-center px-3 py-2 rounded-xl text-xs font-bold ${
+                            evalStatus.ok ? 'bg-emerald-100 text-emerald-900 border border-emerald-300' : 'bg-amber-100 text-amber-900 border border-amber-300'
+                          }">${escapeHtml(evalStatus.message)}</div>
+                        ` : ''}
+                      </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                      <button onclick="toggleHint('${ex.id}')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                        showHint ? 'bg-amber-100 text-amber-950 border-amber-300' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
+                      }">
+                        <span>💡 ${showHint ? 'Ocultar Pista' : 'Ver Pista'}</span>
+                      </button>
+
+                      <button onclick="toggleSolution('${ex.id}')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                        showSol ? 'bg-slateboard-900 text-white border-slateboard-900' : 'bg-emerald-50 text-excel border-emerald-200 hover:bg-emerald-100'
+                      }">
+                        <span>🔑 ${showSol ? 'Ocultar Solución' : 'Ver Solución'}</span>
+                      </button>
+                    </div>
+
+                    ${showHint ? `
+                      <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950">
+                        <strong>Pista del profesor:</strong> ${escapeHtml(ex.hint)}
+                      </div>
+                    ` : ''}
+
+                    ${showSol ? `
+                      <div class="p-4 rounded-xl bg-slateboard-900 text-slate-100 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                          <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Fórmula Correcta · Resultado esperado: ${escapeHtml(ex.expectedDisplay)}</span>
+                          <button onclick="copyFormulaText('${escapeAttr(ex.solutionFormula)}')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 text-xs font-mono font-semibold cursor-pointer">
+                            Copiar
+                          </button>
+                        </div>
+                        <div class="font-mono text-xs sm:text-sm text-white bg-slate-950/60 p-3 rounded-lg border border-slate-800 overflow-x-auto">
+                          ${escapeHtml(ex.solutionFormula)}
+                        </div>
+                      </div>
+                    ` : ''}
+                  </div>
+                </article>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function generateStudentPDF() {
+      const { module, topic } = getActiveContext();
+      const printSheet = document.getElementById("print-sheet");
+      printSheet.innerHTML = `
+        <div style="font-family: 'Inter', Arial, sans-serif; color: #0f172a; line-height: 1.4;">
+          <div style="border-left: 6px solid #107c41; padding-left: 12px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: flex-end;">
+            <div>
+              <div style="font-size: 9pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #107c41;">
+                ${escapeHtml(topic.badgeLabel)} · ${escapeHtml(module.moduleTitle)}
+              </div>
+              <h1 style="font-size: 20pt; font-weight: 800; margin: 2px 0; font-family: 'JetBrains Mono', monospace;">
+                ${escapeHtml(topic.title)}
+              </h1>
+              <div style="font-size: 9pt; color: #64748b;">
+                Equivalente en inglés: <strong>${escapeHtml(topic.enName)}</strong> &nbsp;|&nbsp; Áreas: ${escapeHtml(topic.areas)}
+              </div>
+            </div>
+            <div style="text-align: right; font-size: 8.5pt; color: #64748b;">
+              <strong>Pizarra Excel Aplicado</strong><br>Ficha de Estudio para Alumnos
+            </div>
+          </div>
+
+          <div class="print-avoid-break" style="margin-bottom: 14px;">
+            <h2 style="font-size: 11pt; font-weight: 700; text-transform: uppercase; border-bottom: 2px solid #e2e8f0; padding-bottom: 3px; margin-bottom: 6px;">1. ¿Para qué sirve?</h2>
+            <div class="badge-print" style="background-color: #f0fdf4; border: 1px solid #bbf7d0; border-left: 4px solid #107c41; padding: 8px 12px; font-size: 10pt;">
+              ${escapeHtml(topic.purpose)}
+            </div>
+          </div>
+
+          <div class="print-avoid-break" style="margin-bottom: 14px;">
+            <h2 style="font-size: 11pt; font-weight: 700; text-transform: uppercase; border-bottom: 2px solid #e2e8f0; padding-bottom: 3px; margin-bottom: 6px;">2. Sintaxis visual</h2>
+            <div class="badge-print" style="background-color: #f8fafc; border: 1px solid #cbd5e1; padding: 8px 10px; font-family: 'JetBrains Mono', monospace; font-size: 9.5pt; font-weight: 700; margin-bottom: 6px;">
+              ${escapeHtml(topic.syntax.formula)}
+            </div>
+            <table style="font-size: 8.8pt;">
+              <thead>
+                <tr>
+                  <th style="width: 28%;">Argumento</th>
+                  <th style="width: 14%;">Estado</th>
+                  <th style="width: 58%;">Qué significa en la práctica</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${topic.syntax.arguments.map(arg => `
+                  <tr>
+                    <td style="font-family: 'JetBrains Mono', monospace; font-weight: 700;">${escapeHtml(arg.name)}</td>
+                    <td>${arg.required ? 'Obligatorio' : 'Opcional'}</td>
+                    <td>${escapeHtml(arg.desc)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="print-avoid-break" style="margin-bottom: 14px;">
+            <h2 style="font-size: 11pt; font-weight: 700; text-transform: uppercase; border-bottom: 2px solid #e2e8f0; padding-bottom: 3px; margin-bottom: 6px;">3. Evolución práctica: 3 niveles de complejidad</h2>
+            <table style="font-size: 8.5pt;">
+              <thead>
+                <tr>
+                  <th style="width: 22%;">Nivel y Rubro</th>
+                  <th style="width: 34%;">Problema real</th>
+                  <th style="width: 44%;">Fórmula aplicada y lógica</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${topic.examples.map(ex => `
+                  <tr>
+                    <td><strong>${escapeHtml(ex.levelLabel)}</strong><br><span style="color: #475569;">${escapeHtml(ex.sector)}</span></td>
+                    <td>${escapeHtml(ex.problem)}</td>
+                    <td>
+                      <div style="font-family: 'JetBrains Mono', monospace; font-size: 8pt; font-weight: 700; background: #f1f5f9; padding: 3px 5px; margin-bottom: 3px;">${escapeHtml(ex.formula)}</div>
+                      <span style="color: #334155;">${escapeHtml(ex.explanation)}</span>
+                    </td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="print-avoid-break badge-print" style="background-color: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #d97706; padding: 7px 10px; font-size: 8.8pt;">
+            <strong>Trampa clásica en datos reales:</strong> ${escapeHtml(topic.classicTrap)}
+          </div>
+        </div>
+      `;
+      setTimeout(() => window.print(), 100);
+    }
+
+    function selectTopic(topicId) { state.activeTopicId = topicId; state.selectedExampleLevel = 1; toggleSidebar(false); renderAll(); }
+    function setActiveTab(tabName) { state.activeTab = tabName; renderTopbar(); renderBoard(); }
+    function setExampleLevel(level) { state.selectedExampleLevel = level; renderBoard(); }
+    function toggleModule(moduleId) { state.collapsedModules[moduleId] = !state.collapsedModules[moduleId]; renderSidebar(); }
+
+    function handleSearch(val) {
+      state.searchQuery = val;
+      document.getElementById("clear-search-btn").classList.toggle("hidden", !val.trim());
+      renderSidebar();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById("topic-search");
+      input.value = "";
+      handleSearch("");
+      input.focus();
+    }
+
+    function toggleSidebar(open) {
+      document.getElementById("sidebar").classList.toggle("-translate-x-full", !open);
+      document.getElementById("sidebar-backdrop").classList.toggle("hidden", !open);
+    }
+
+    function toggleHint(exerciseId) { state.revealedHints[exerciseId] = !state.revealedHints[exerciseId]; renderBoard(); }
+    function toggleSolution(exerciseId) { state.revealedSolutions[exerciseId] = !state.revealedSolutions[exerciseId]; renderBoard(); }
+
+    function updateUserAnswer(exerciseId, value) {
+      state.userAnswers[exerciseId] = value;
+      renderBoard();
+      document.querySelectorAll("#board-content input[type='text']").forEach(inp => {
+        if (inp.value === value) {
+          inp.focus();
+          inp.setSelectionRange(value.length, value.length);
+        }
+      });
+    }
+
+    function evaluateUserAnswer(exercise, rawInput) {
+      if (!rawInput || !rawInput.trim()) return null;
+      const cleanInput = rawInput.trim().toLowerCase().replace(/\s+/g, "");
+      const cleanExpectedVal = exercise.expectedValue.toLowerCase().replace(/\s+/g, "");
+      const cleanExpectedFormula = exercise.solutionFormula.toLowerCase().replace(/\s+/g, "");
+      const numericInput = cleanInput.replace(/[$.]/g, "");
+      if (numericInput === cleanExpectedVal || cleanInput === cleanExpectedFormula) return { ok: true, message: "✓ ¡Correcto!" };
+      if (cleanInput.startsWith("=" + getActiveContext().topic.title.toLowerCase())) return { ok: false, message: "Estructura válida · Revisá criterios o rangos" };
+      return { ok: false, message: "Seguí intentando o mirá la pista" };
+    }
+
+    function downloadWorkbookSpec() {
+      const { topic } = getActiveContext();
+      let csvLines = [`"TEMA: ${topic.title}";"ARCHIVO SUGERIDO: ${topic.excelFileName}"`, ""];
+      topic.examples.forEach(ex => {
+        csvLines.push(`"--- ${ex.levelLabel.toUpperCase()} (${ex.sector}) ---"`);
+        csvLines.push(ex.tableHeaders.map(h => `"${h}"`).join(";"));
+        ex.tableRows.forEach(r => csvLines.push(r.map(c => `"${c}"`).join(";")));
+        csvLines.push("");
+      });
+      const blob = new Blob(["\uFEFF" + csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${topic.id}_datos_practica.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Datos de práctica descargados (CSV listo para abrir en Excel)");
+    }
+
+    function copyFormulaText(text) {
+      const tempInput = document.createElement("textarea");
+      tempInput.value = text;
+      tempInput.style.position = "fixed";
+      tempInput.style.opacity = "0";
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try { document.execCommand("copy"); showToast("Fórmula copiada al portapapeles"); }
+      catch (err) { showToast("No se pudo copiar automáticamente"); }
+      document.body.removeChild(tempInput);
+    }
+
+    function showToast(message) {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      toast.className = "bg-slateboard-900 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg border border-slate-700 flex items-center gap-2 transition-opacity duration-300";
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => { toast.style.opacity = "0"; setTimeout(() => toast.remove(), 300); }, 2400);
+    }
+
+    function escapeHtml(str) {
+      if (str == null) return "";
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+    }
+
+    function escapeAttr(str) { return escapeHtml(str).replace(/\\/g, "\\\\"); }
+    function renderAll() { renderSidebar(); renderTopbar(); renderBoard(); }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.altKey && e.key === "1") { e.preventDefault(); setActiveTab("explicacion"); }
+      if (e.altKey && e.key === "2") { e.preventDefault(); setActiveTab("ejemplo"); }
+      if (e.altKey && e.key === "3") { e.preventDefault(); setActiveTab("ejercicio"); }
+    });
+
+    window.onload = function () { renderAll(); };
+  </script>
+</body>
+</html>
