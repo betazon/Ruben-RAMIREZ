@@ -508,7 +508,7 @@
         argumentos: [
           { arg: "rango_suma", desc: "Columna numérica que querés sumar (va PRIMERO, a diferencia de SUMAR.SI)." },
           { arg: "rango_criterio1", desc: "Columna donde se evalúa la primera condición." },
-          { arg: "criterio1", desc: "Condición: texto entre comillas, celda o operador como ">=1000"." }
+          { arg: "criterio1", desc: "Condición: texto entre comillas, celda o operador como \">=1000\"." }
         ],
         trampaComun: "Si todos los rangos no tienen la misma cantidad de filas, Excel devuelve #¡VALOR! y si los números vienen como texto, no los suma.",
         ejemplos: [
@@ -552,13 +552,75 @@
             ],
             formula: '=SUMAR.SI.CONJUNTO(D2:D5; B2:B5; "Crédito"; C2:C5; "Conciliado"; A2:A5; ">="&G2; A2:A5; "<="&H2)',
             resultado: "$ 710.000 (si G2=05/03/2026 y H2=20/03/2026)",
-            explicacion: "Usa la columna Fecha dos veces con ">=" y "<=" unidos con & a celdas de fecha."
+            explicacion: "Usa la columna Fecha dos veces con \">=\" y \"<=\" unidos con & a celdas de fecha."
           }
         ],
         ejercicio: {
           consigna: "En una planilla de caja de comercio, tenés Sucursal en B2:B20, Rubro en C2:C20 y Total Venta en D2:D20. Calculá cuánto se vendió en Sucursal 'Norte' del rubro 'Ferretería'.",
-          pista: "El primer argumento es la columna que sumás (D2:D20). Luego van dos pares: B2:B20 con "Norte" y C2:C20 con "Ferretería".",
+          pista: "El primer argumento es la columna que sumás (D2:D20). Luego van dos pares: B2:B20 con \"Norte\" y C2:C20 con \"Ferretería\".",
           solucion: '=SUMAR.SI.CONJUNTO(D2:D20; B2:B20; "Norte"; C2:C20; "Ferretería")'
+        }
+      },
+      {
+        id: "contar-si-conjunto",
+        grupo: "Agregación y Control",
+        nivel: "Intermedio",
+        titulo: "CONTAR.SI.CONJUNTO",
+        paraQueSirve: "Cuenta cuántas filas o transacciones cumplen simultáneamente múltiples condiciones (ideal para controlar rechazos bancarios, facturas activas o transferencias repetidas).",
+        sintaxis: "=CONTAR.SI.CONJUNTO(rango_criterios1; criterio1; [rango_criterios2; criterio2]; ...)",
+        argumentos: [
+          { arg: "rango_criterios1", desc: "Primera columna donde Excel busca la condición (no lleva rango de suma)." },
+          { arg: "criterio1", desc: "Condición que deben cumplir las celdas del primer rango (texto, número, fecha o celda)." },
+          { arg: "[rango_criterios2; criterio2]", desc: "Pares adicionales de columna y condición con la misma cantidad de filas." }
+        ],
+        trampaComun: "Si ponés la columna de importes adentro, CONTAR.SI.CONJUNTO cuenta cantidad de operaciones, nunca suma pesos.",
+        ejemplos: [
+          {
+            nivel: "Nivel 1 · Básico (Comercio)",
+            contexto: "Contar cuántos pedidos entregó la sucursal 'Norte' mediante 'Envío Domicilio'.",
+            columnas: ["Pedido", "Sucursal", "Entrega", "Monto"],
+            filas: [
+              ["P-101", "Norte", "Envío Domicilio", "$ 45.000"],
+              ["P-102", "Norte", "Retiro Local", "$ 22.000"],
+              ["P-103", "Sur", "Envío Domicilio", "$ 61.000"],
+              ["P-104", "Norte", "Envío Domicilio", "$ 38.000"]
+            ],
+            formula: '=CONTAR.SI.CONJUNTO(B2:B5; "Norte"; C2:C5; "Envío Domicilio")',
+            resultado: "2 pedidos",
+            explicacion: "Cuenta las filas donde Sucursal es 'Norte' y Entrega es 'Envío Domicilio'."
+          },
+          {
+            nivel: "Nivel 2 · Intermedio (Administración)",
+            contexto: "Contar facturas distintas de 'Anulada' que superan los $ 100.000.",
+            columnas: ["Factura", "Estado", "Importe"],
+            filas: [
+              ["FC-201", "Pendiente", "$ 140.000"],
+              ["FC-202", "Anulada", "$ 250.000"],
+              ["FC-203", "Pagada", "$ 115.000"],
+              ["FC-204", "Pendiente", "$ 80.000"]
+            ],
+            formula: '=CONTAR.SI.CONJUNTO(B2:B5; "<>Anulada"; C2:C5; ">100000")',
+            resultado: "2 facturas (FC-201 y FC-203)",
+            explicacion: "El operador \"<>\" excluye facturas anuladas y \">100000\" filtra por monto."
+          },
+          {
+            nivel: "Nivel 3 · Avanzado (Bancos)",
+            contexto: "Detectar si un mismo CBU destino recibió el mismo importe exacto más de una vez.",
+            columnas: ["ID_Tx", "CBU_Destino", "Importe"],
+            filas: [
+              ["TX-01", "01700991...", "$ 150.000"],
+              ["TX-02", "07200412...", "$ 85.000"],
+              ["TX-03", "01700991...", "$ 150.000"]
+            ],
+            formula: '=CONTAR.SI.CONJUNTO($B$2:$B$4; B2; $C$2:$C$4; C2)',
+            resultado: "2 en TX-01 y TX-03",
+            explicacion: "Cualquier valor mayor a 1 alerta una posible operación duplicada."
+          }
+        ],
+        ejercicio: {
+          consigna: "En un listado de débitos (A2:D50), contá cuántos rechazos (Estado en C2:C50 = \"Rechazado\") ocurrieron por \"Fondos Insuficientes\" (Motivo en D2:D50).",
+          pista: "Completá dos pares de criterios sobre las columnas C y D.",
+          solucion: '=CONTAR.SI.CONJUNTO(C2:C50; "Rechazado"; D2:D50; "Fondos Insuficientes")'
         }
       },
       {
@@ -572,7 +634,7 @@
           { arg: "valor_buscado", desc: "Lo que querés encontrar (ej. código en A2)." },
           { arg: "matriz_busqueda", desc: "Columna donde buscás ese valor." },
           { arg: "matriz_devuelta", desc: "Columna de la que querés traer el resultado." },
-          { arg: "si_no_se_encuentra", desc: "Texto amigable (ej. "No encontrado") si no existe el dato." }
+          { arg: "si_no_se_encuentra", desc: "Texto amigable (ej. \"No encontrado\") si no existe el dato." }
         ],
         trampaComun: "Si hay códigos repetidos en la tabla de referencia, BUSCARX devuelve el primero que encuentra; conviene validar códigos únicos.",
         ejemplos: [
@@ -615,7 +677,7 @@
           }
         ],
         ejercicio: {
-          consigna: "Tenés N° de Factura en A2:A50 y Cliente en D2:D50. En la celda G2 ingresás un N° de Factura. Escribí una fórmula que traiga el Cliente y muestre "Factura inexistente" si no aparece.",
+          consigna: "Tenés N° de Factura en A2:A50 y Cliente en D2:D50. En la celda G2 ingresás un N° de Factura. Escribí una fórmula que traiga el Cliente y muestre \"Factura inexistente\" si no aparece.",
           pista: "Completá el cuarto argumento opcional de BUSCARX con el texto entre comillas.",
           solucion: '=BUSCARX(G2; A2:A50; D2:D50; "Factura inexistente")'
         }
@@ -675,9 +737,41 @@
           }
         ],
         ejercicio: {
-          consigna: "En una planilla de cobranzas, Estado está en C2 y Días Vencido en D2. Mostrá "Reclamar" si Estado es "Vencida" Y Días Vencido es mayor a 15; de lo contrario mostrá "Al día".",
-          pista: "Usá SI con Y adentro: Y(C2="Vencida"; D2>15).",
+          consigna: "En una planilla de cobranzas, Estado está en C2 y Días Vencido en D2. Mostrá \"Reclamar\" si Estado es \"Vencida\" Y Días Vencido es mayor a 15; de lo contrario mostrá \"Al día\".",
+          pista: "Usá SI con Y adentro: Y(C2=\"Vencida\"; D2>15).",
           solucion: '=SI(Y(C2="Vencida"; D2>15); "Reclamar"; "Al día")'
+        }
+      },
+      {
+        id: "que-es-una-celda",
+        grupo: "Fundamentos de Planilla",
+        nivel: "Básico",
+        titulo: "¿Qué es una celda?",
+        paraQueSirve: "Explica la unidad básica de toda planilla de cálculo: el casillero donde se cruzan una columna y una fila para guardar texto, números o fórmulas.",
+        sintaxis: "Referencia de celda = [Letra de Columna][Número de Fila] (ej: A1, C2)",
+        argumentos: [
+          { arg: "Columna", desc: "Franja vertical identificada con letras (A, B, C...)." },
+          { arg: "Fila", desc: "Franja horizontal identificada con números (1, 2, 3...)." },
+          { arg: "Contenido", desc: "Puede ser texto, valor numérico o una fórmula que empieza con '='." }
+        ],
+        trampaComun: "Mezclar varios datos distintos en una misma celda en vez de separar cada campo en su propia columna.",
+        ejemplos: [
+          {
+            nivel: "Nivel 1 · Básico (Administración)",
+            contexto: "Mesa de entrada con un dato por celda.",
+            columnas: ["N° Expediente", "Iniciador", "Monto"],
+            filas: [
+              ["EXP-001/2026", "María González", "$ 15.000"]
+            ],
+            formula: "=C2",
+            resultado: "$ 15.000",
+            explicacion: "Cada columna guarda un tipo de información distinto para poder ordenar o calcular después."
+          }
+        ],
+        ejercicio: {
+          consigna: "En una hoja en blanco, hacé clic en cualquier celda vacía, escribí tu nombre y presioná Enter para confirmar el dato.",
+          pista: "Al presionar Enter, el cursor baja automáticamente a la fila siguiente.",
+          solucion: "Celda confirmada con Enter (ej. en A1)."
         }
       }
     ];
