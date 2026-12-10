@@ -6,18 +6,21 @@
   <title>Manual PDF Interactivo — Profesor Experto de Excel</title>
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #eef4fb;
+      --workspace-bg: #f8fafc;
       --surface: #ffffff;
       --surface-alt: #f1f5f9;
       --ink: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --blue: #2563eb;
-      --blue-dark: #1d4ed8;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --blue: #1d4ed8;
+      --blue-mid: #2563eb;
+      --blue-dark: #1e3a8a;
       --blue-soft: #eff6ff;
-      --green: #16a34a;
+      --blue-frame: #93c5fd;
+      --green: #15803d;
       --green-soft: #f0fdf4;
-      --amber: #d97706;
+      --amber: #b45309;
       --amber-soft: #fffbeb;
       --code-bg: #0f172a;
       --code-ink: #e2e8f0;
@@ -29,114 +32,134 @@
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.55;
+      font-size: 16px;
+      line-height: 1.6;
     }
 
     .app-shell {
       display: grid;
-      grid-template-columns: 290px 1fr;
+      grid-template-columns: 310px 1fr;
       min-height: 100vh;
     }
 
     /* Sidebar */
     aside.sidebar {
       background: var(--surface);
-      border-right: 1px solid var(--border);
+      border-right: 2px solid var(--blue-frame);
       padding: 20px 16px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
       position: sticky;
       top: 0;
       height: 100vh;
       overflow-y: auto;
+      box-shadow: 2px 0 10px rgba(30, 58, 138, 0.06);
     }
 
     .brand-box {
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--blue-soft);
+      border: 1.5px solid var(--blue-frame);
     }
 
     .brand-box h2 {
-      font-size: 17px;
-      color: var(--ink);
+      font-size: 18px;
+      color: var(--blue-dark);
       margin-bottom: 4px;
     }
 
     .brand-box p {
-      font-size: 12px;
+      font-size: 13px;
       color: var(--muted);
     }
 
     .search-input {
       width: 100%;
-      padding: 9px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 13px;
-      background: var(--surface-alt);
+      padding: 10px 12px;
+      border: 1.5px solid var(--blue-frame);
+      border-radius: 10px;
+      font-size: 14px;
+      background: var(--surface);
       color: var(--ink);
     }
 
     .search-input:focus {
-      outline: 2px solid var(--blue);
-      background: var(--surface);
+      outline: 3px solid rgba(37, 99, 235, 0.25);
+      border-color: var(--blue-mid);
     }
 
     .topic-group-title {
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      margin: 10px 0 6px 6px;
+      letter-spacing: 0.03em;
+      color: var(--blue-dark);
+      text-decoration: underline;
+      text-decoration-color: var(--blue-mid);
+      text-underline-offset: 4px;
+      text-decoration-thickness: 2px;
+      margin: 14px 0 8px 4px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #dbeafe;
     }
 
     .topic-btn {
       width: 100%;
       text-align: left;
-      padding: 9px 12px;
-      border: 1px solid transparent;
-      border-radius: 8px;
-      background: transparent;
+      padding: 10px 12px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      background: var(--surface);
       color: var(--ink);
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 14px;
+      font-weight: 700;
       cursor: pointer;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 4px;
+      gap: 8px;
+      margin-bottom: 6px;
       transition: all 0.15s ease;
     }
 
     .topic-btn:hover {
-      background: var(--surface-alt);
+      background: var(--blue-soft);
+      border-color: var(--blue-frame);
     }
 
     .topic-btn.active {
       background: var(--blue-soft);
+      color: var(--blue-dark);
+      border-color: var(--blue-mid);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.14);
+    }
+
+    .topic-num {
       color: var(--blue);
-      border-color: #bfdbfe;
+      font-weight: 800;
+      margin-right: 4px;
     }
 
     .topic-pill {
-      font-size: 10px;
-      padding: 2px 6px;
+      font-size: 11px;
+      padding: 3px 8px;
       border-radius: 999px;
       background: var(--surface-alt);
       color: var(--muted);
+      white-space: nowrap;
     }
 
     .topic-btn.active .topic-pill {
-      background: var(--blue);
-      color: #fff;
+      background: var(--blue-mid);
+      color: #ffffff;
     }
 
     .sidebar-footer {
       margin-top: auto;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      border-top: 2px solid #dbeafe;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -145,17 +168,18 @@
     .side-link {
       display: block;
       text-align: center;
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
       text-decoration: none;
-      background: var(--surface-alt);
-      color: var(--ink);
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      border: 1.5px solid var(--blue-frame);
     }
 
     .side-link:hover {
-      background: #e2e8f0;
+      background: #dbeafe;
     }
 
     /* Main Workspace */
@@ -163,11 +187,12 @@
       display: flex;
       flex-direction: column;
       min-width: 0;
+      background: var(--workspace-bg);
     }
 
     header.topbar {
       background: var(--surface);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 2px solid var(--blue-frame);
       padding: 14px 24px;
       display: flex;
       flex-wrap: wrap;
@@ -186,21 +211,21 @@
     }
 
     .mode-btn {
-      padding: 9px 16px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
       background: var(--surface-alt);
       color: var(--ink);
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.15s ease;
     }
 
     .mode-btn.active {
-      background: var(--blue);
+      background: var(--blue-mid);
       color: #ffffff;
-      border-color: var(--blue);
+      border-color: var(--blue-dark);
     }
 
     .actions-bar {
@@ -210,27 +235,28 @@
     }
 
     .btn-pdf {
-      padding: 9px 15px;
-      border-radius: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
       border: none;
       background: var(--green);
       color: #ffffff;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
     }
 
     .btn-pdf:hover {
-      background: #15803d;
+      background: #166534;
     }
 
     .btn-toggle-nav {
       display: none;
-      padding: 8px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      font-size: 13px;
+      padding: 9px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--blue-frame);
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -238,17 +264,17 @@
     /* Central Board */
     main.pizarra {
       padding: 24px;
-      max-width: 1020px;
+      max-width: 1040px;
       width: 100%;
       margin: 0 auto;
     }
 
     .board-card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      border: 2.5px solid var(--blue-frame);
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 6px 18px rgba(29, 78, 216, 0.08);
       margin-bottom: 18px;
     }
 
@@ -258,71 +284,91 @@
       align-items: flex-start;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #e2e8f0;
     }
 
     .badge {
       display: inline-block;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
       background: var(--blue-soft);
-      color: var(--blue);
-      margin-bottom: 6px;
+      color: var(--blue-dark);
+      border: 1px solid var(--blue-frame);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      margin-bottom: 8px;
     }
 
     h1.lesson-title {
-      font-size: 24px;
+      font-size: 26px;
       color: var(--ink);
     }
 
     .para-que-sirve {
       background: var(--blue-soft);
-      border-left: 4px solid var(--blue);
-      padding: 14px 16px;
-      border-radius: 8px;
-      margin-bottom: 18px;
-      font-size: 14px;
+      border: 1.5px solid var(--blue-frame);
+      border-left: 6px solid var(--blue-mid);
+      padding: 16px 18px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      font-size: 15px;
     }
 
     .para-que-sirve strong {
       display: block;
       color: var(--blue-dark);
-      margin-bottom: 4px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      margin-bottom: 6px;
       font-size: 13px;
       text-transform: uppercase;
+    }
+
+    .section-heading {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--blue-dark);
+      text-decoration: underline;
+      text-decoration-color: var(--blue-frame);
+      text-underline-offset: 4px;
+      margin-bottom: 8px;
     }
 
     .syntax-box {
       background: var(--code-bg);
       color: var(--code-ink);
-      padding: 14px 16px;
-      border-radius: 10px;
+      padding: 15px 18px;
+      border-radius: 12px;
+      border: 2px solid #1e293b;
       font-family: Consolas, Monaco, monospace;
-      font-size: 14px;
+      font-size: 15px;
       overflow-x: auto;
-      margin: 10px 0 14px;
+      margin: 10px 0 16px;
     }
 
     .arg-list {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
     }
 
     .arg-item {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 14px;
       background: var(--surface-alt);
-      font-size: 13px;
+      font-size: 14px;
     }
 
     .arg-item code {
-      font-weight: 700;
+      font-weight: 800;
       color: var(--blue-dark);
+      font-size: 14px;
     }
 
     /* Examples Switcher */
@@ -334,70 +380,73 @@
     }
 
     .level-btn {
-      padding: 7px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      font-size: 12px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--blue-frame);
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
     }
 
     .level-btn.active {
-      background: #0f172a;
+      background: var(--blue-mid);
       color: #ffffff;
-      border-color: #0f172a;
+      border-color: var(--blue-dark);
     }
 
     table.data-grid {
       width: 100%;
       border-collapse: collapse;
       margin: 12px 0 16px;
-      font-size: 13px;
+      font-size: 14px;
+      border-radius: 10px;
+      overflow: hidden;
     }
 
     table.data-grid th,
     table.data-grid td {
       border: 1px solid var(--border);
-      padding: 8px 10px;
+      padding: 9px 12px;
       text-align: left;
     }
 
     table.data-grid th {
-      background: var(--surface-alt);
-      font-weight: 700;
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      font-weight: 800;
     }
-
-    .num { text-align: right !important; font-variant-numeric: tabular-nums; }
 
     .trap-box {
       background: var(--amber-soft);
-      border-left: 4px solid var(--amber);
-      padding: 12px 14px;
-      border-radius: 8px;
-      font-size: 13px;
+      border: 1.5px solid #fcd34d;
+      border-left: 6px solid var(--amber);
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 14px;
       margin-top: 12px;
     }
 
     .exercise-box {
       background: var(--green-soft);
-      border: 1px solid #bbf7d0;
-      border-left: 4px solid var(--green);
-      border-radius: 10px;
-      padding: 16px;
+      border: 1.5px solid #86efac;
+      border-left: 6px solid var(--green);
+      border-radius: 12px;
+      padding: 18px;
       margin-top: 12px;
     }
 
     .btn-mini {
-      padding: 7px 12px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
       background: var(--surface);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       margin-right: 8px;
-      margin-top: 10px;
+      margin-top: 12px;
     }
 
     .btn-mini:hover {
@@ -407,18 +456,18 @@
     .hidden-panel {
       display: none;
       margin-top: 12px;
-      padding: 12px;
-      border-radius: 8px;
+      padding: 14px;
+      border-radius: 10px;
       background: var(--surface);
-      border: 1px dashed #94a3b8;
-      font-size: 13px;
+      border: 1.5px dashed #64748b;
+      font-size: 14px;
     }
 
     .page-frame {
       width: 100%;
       min-height: 68vh;
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      border: 2px solid var(--blue-frame);
+      border-radius: 12px;
       background: #ffffff;
       margin-top: 12px;
     }
@@ -441,7 +490,7 @@
       }
       .board-card {
         box-shadow: none;
-        border: 1px solid #cbd5e1;
+        border: 1.5px solid #94a3b8;
         page-break-inside: avoid;
       }
       .hidden-panel {
@@ -455,8 +504,8 @@
       }
       aside.sidebar {
         position: fixed;
-        left: -300px;
-        width: 280px;
+        left: -320px;
+        width: 300px;
         z-index: 30;
         transition: left 0.2s ease;
       }
@@ -794,36 +843,59 @@
     const topicSearch = document.getElementById("topicSearch");
     const sidebar = document.getElementById("sidebar");
 
+    function construirCatalogoNumerado(lista) {
+      const groups = [...new Set(lista.map(c => c.grupo || "General"))];
+      const numerados = [];
+      groups.forEach((group, gIdx) => {
+        const gNum = gIdx + 1;
+        const items = lista.filter(c => (c.grupo || "General") === group);
+        items.forEach((topic, tIdx) => {
+          numerados.push({
+            ...topic,
+            grupoNum: gNum,
+            itemNum: `${gNum}.${tIdx + 1}`
+          });
+        });
+      });
+      return numerados;
+    }
+
     function getActiveTopic() {
-      return CLASES.find(c => c.id === activeTopicId) || CLASES[0];
+      const catalog = construirCatalogoNumerado(CLASES);
+      return catalog.find(c => c.id === activeTopicId) || catalog[0];
     }
 
     function renderSidebar(filterText = "") {
       const q = filterText.trim().toLowerCase();
-      const filtered = CLASES.filter(c =>
+      const catalog = construirCatalogoNumerado(CLASES);
+      const filtered = catalog.filter(c =>
         c.titulo.toLowerCase().includes(q) ||
-        c.grupo.toLowerCase().includes(q) ||
+        c.itemNum.toLowerCase().includes(q) ||
+        (c.grupo || "").toLowerCase().includes(q) ||
         (c.paraQueSirve || "").toLowerCase().includes(q)
       );
 
       const groups = [...new Set(filtered.map(c => c.grupo || "General"))];
       sidebarList.innerHTML = "";
 
-      if (groups.length === 0) {
-        sidebarList.innerHTML = '<p style="font-size:12px;color:var(--muted);padding:8px;">Sin coincidencias.</p>';
+      if (filtered.length === 0) {
+        sidebarList.innerHTML = '<p style="font-size:13px;color:var(--muted);padding:8px;">Sin coincidencias.</p>';
         return;
       }
 
       groups.forEach(group => {
+        const items = filtered.filter(c => (c.grupo || "General") === group);
+        const gNum = items[0].grupoNum;
+
         const gTitle = document.createElement("div");
         gTitle.className = "topic-group-title";
-        gTitle.textContent = group;
+        gTitle.textContent = `${gNum}. ${group}`;
         sidebarList.appendChild(gTitle);
 
-        filtered.filter(c => (c.grupo || "General") === group).forEach(topic => {
+        items.forEach(topic => {
           const btn = document.createElement("button");
           btn.className = "topic-btn" + (topic.id === activeTopicId ? " active" : "");
-          btn.innerHTML = `<span>${topic.titulo}</span><span class="topic-pill">${topic.nivel || "Tema"}</span>`;
+          btn.innerHTML = `<span><span class="topic-num">${topic.itemNum}</span> ${topic.titulo}</span><span class="topic-pill">${topic.nivel || "Tema"}</span>`;
           btn.addEventListener("click", () => {
             activeTopicId = topic.id;
             activeExampleIdx = 0;
@@ -843,8 +915,8 @@
         <div class="board-card">
           <div class="lesson-header">
             <div>
-              <span class="badge">${topic.grupo || "General"} · ${topic.nivel || "Tema"}</span>
-              <h1 class="lesson-title">${topic.titulo}</h1>
+              <span class="badge">${topic.grupoNum}. ${topic.grupo || "General"} · Nivel: ${topic.nivel || "Tema"}</span>
+              <h1 class="lesson-title">${topic.itemNum} · ${topic.titulo}</h1>
             </div>
           </div>
 
@@ -856,14 +928,14 @@
 
       if (topic.paginaHtml) {
         bodyHtml += `
-          <p style="font-size:13px;color:var(--muted);margin-bottom:6px;">
+          <p style="font-size:14px;color:var(--muted);margin-bottom:6px;">
             Página vinculada: <code>${topic.paginaHtml}</code>
           </p>
           <iframe class="page-frame" src="${topic.paginaHtml}" title="${topic.titulo}"></iframe>
         `;
       } else if (activeMode === "explicacion") {
         bodyHtml += `
-          <h3 style="font-size:15px;margin-bottom:6px;">Sintaxis</h3>
+          <h3 class="section-heading">Sintaxis</h3>
           <div class="syntax-box">${topic.sintaxis || ""}</div>
           <div class="arg-list">
             ${(topic.argumentos || []).map(a => `
@@ -891,7 +963,7 @@
                 </button>
               `).join("")}
             </div>
-            <p style="font-size:14px;margin-bottom:8px;"><strong>Caso:</strong> ${ex.contexto}</p>
+            <p style="font-size:15px;margin-bottom:8px;"><strong>Caso:</strong> ${ex.contexto}</p>
             <table class="data-grid">
               <thead>
                 <tr>${ex.columnas.map(col => `<th>${col}</th>`).join("")}</tr>
@@ -903,16 +975,16 @@
               </tbody>
             </table>
             <div class="syntax-box">${ex.formula}</div>
-            <p style="font-size:13px;"><strong>Resultado esperado:</strong> ${ex.resultado}</p>
-            <p style="font-size:13px;color:var(--muted);margin-top:4px;">${ex.explicacion}</p>
+            <p style="font-size:14px;"><strong>Resultado esperado:</strong> ${ex.resultado}</p>
+            <p style="font-size:14px;color:var(--muted);margin-top:4px;">${ex.explicacion}</p>
           `;
         }
       } else if (activeMode === "ejercicio") {
         const ej = topic.ejercicio || {};
         bodyHtml += `
           <div class="exercise-box">
-            <h3 style="font-size:15px;color:#14532d;margin-bottom:6px;">Consigna práctica</h3>
-            <p style="font-size:14px;">${ej.consigna || "Sin consigna cargada."}</p>
+            <h3 style="font-size:16px;color:#14532d;margin-bottom:6px;text-decoration:underline;text-underline-offset:3px;">Consigna práctica</h3>
+            <p style="font-size:15px;">${ej.consigna || "Sin consigna cargada."}</p>
             <button class="btn-mini" id="btnShowHint">Ver pista</button>
             <button class="btn-mini" id="btnShowSolution">Ver fórmula resuelta</button>
             <div class="hidden-panel" id="panelHint">
