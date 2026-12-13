@@ -1,10 +1,242 @@
 [
   {
-    "id": "buscarv-basico",
-    "grupo": "Búsqueda y Cruces",
+    "id": "l01-inicio",
+    "grupo": "1. Entorno y Primeros Pasos",
     "nivel": "Básico",
-    "titulo": "BUSCARV",
-    "paraQueSirve": "Busca un dato en la primera columna de una tabla y devuelve un valor de otra columna a su derecha.",
-    "paginaHtml": "temas/buscarv.html"
+    "titulo": "Inicio (L1)",
+    "paraQueSirve": "MICROSOFT EXCEL 2013 INICIO",
+    "paginaHtml": "temas/l01-inicio.html"
+  },
+  {
+    "id": "l02-interface",
+    "grupo": "1. Entorno y Primeros Pasos",
+    "nivel": "Básico",
+    "titulo": "Interface y entorno (L2)",
+    "paraQueSirve": "Las diferentes partes de la pantalla que tiene el Interface/ entorno. En la parte superior tenemos la línea de aplicaciones, en la línea de ",
+    "paginaHtml": "temas/l02-interface.html"
+  },
+  {
+    "id": "l03-partes-pantalla",
+    "grupo": "1. Entorno y Primeros Pasos",
+    "nivel": "Básico",
+    "titulo": "Partes de la pantalla (L3)",
+    "paraQueSirve": "Lección 3 ENTORNO (Partes de la pantalla)",
+    "paginaHtml": "temas/l03-partes-pantalla.html"
+  },
+  {
+    "id": "l04-tipos-datos",
+    "grupo": "2. Datos y Fórmulas",
+    "nivel": "Básico",
+    "titulo": "Tipos de datos (L4)",
+    "paraQueSirve": "Una vez conocemos las diferentes partes la pantalla del interface lo que vamos a ver es cómo introducir datos dentro de la hoja de cálculo. ",
+    "paginaHtml": "temas/l04-tipos-datos.html"
+  },
+  {
+    "id": "l05-calculo-formulas",
+    "grupo": "2. Datos y Fórmulas",
+    "nivel": "Básico",
+    "titulo": "Cálculo de fórmulas (L5)",
+    "paraQueSirve": "Lección 5 CALCULO DE FORMULAS Es muy importante tener en cuenta la siguiente apreciación, en este ejemplo que estamos realizando para la int",
+    "paginaHtml": "temas/l05-calculo-formulas.html"
+  },
+  {
+    "id": "l06-formato-texto",
+    "grupo": "3. Formato de Celdas",
+    "nivel": "Básico",
+    "titulo": "Formato de texto (L6)",
+    "paraQueSirve": "Lección 6 FORMATO DE TEXTO El siguiente ejemplo, Representa un ejercicio completo en hoja de cálculo, ya que dispone de textos, números y cá",
+    "paginaHtml": "temas/l06-formato-texto.html"
+  },
+  {
+    "id": "l07-alineacion-horizontal",
+    "grupo": "3. Formato de Celdas",
+    "nivel": "Básico",
+    "titulo": "Alineaciones horizontales (L7)",
+    "paraQueSirve": "Lección 7 ALINEACIÓN HORIZONTAL Continuando con el aspecto de la hoja de cálculo aparte de los tipos de letra y tamaños,  tenemos las siguie",
+    "paginaHtml": "temas/l07-alineacion-horizontal.html"
+  },
+  {
+    "id": "l08-alineacion-vertical",
+    "grupo": "3. Formato de Celdas",
+    "nivel": "Básico",
+    "titulo": "Alineaciones verticales y combinar (L8)",
+    "paraQueSirve": "Para solucionar este problema, tendremos que llevar el ratón entre el nombre de las columnas (las letras que las identifican) y cuando visua",
+    "paginaHtml": "temas/l08-alineacion-vertical.html"
+  },
+  {
+    "id": "l09-formatos-numericos-1",
+    "grupo": "3. Formato de Celdas",
+    "nivel": "Básico",
+    "titulo": "Formatos numéricos I (L9)",
+    "paraQueSirve": "Después de la combinación, según el ejemplo anterior, tendremos las celdas B y C, combinadas en una sola y el contenido centrado en la nueva",
+    "paginaHtml": "temas/l09-formatos-numericos-1.html"
+  },
+  {
+    "id": "l10-formatos-numericos-2",
+    "grupo": "3. Formato de Celdas",
+    "nivel": "Básico",
+    "titulo": "Formatos numéricos II, copiar y guardar (L10)",
+    "paraQueSirve": "Lección 10 FORMATOS NUMÉRICOS 2 En el grupo de formatos numéricos tenemos otras opciones que permiten especificar la cantidad de decimales q",
+    "paginaHtml": "temas/l10-formatos-numericos-2.html"
+  },
+  {
+    "id": "l11-mas-opciones-formato",
+    "grupo": "3. Formato de Celdas",
+    "nivel": "Intermedio",
+    "titulo": "Más opciones de formato (L11)",
+    "paraQueSirve": "Lección 11 MÁS OPCIONES DE FORMATOS En Excel como en todas las aplicaciones de Microsoft Office, a parte de las herramientas visibles en la ",
+    "paginaHtml": "temas/l11-mas-opciones-formato.html"
+  },
+  {
+    "id": "l12-ampliacion-formato",
+    "grupo": "3. Formato de Celdas",
+    "nivel": "Intermedio",
+    "titulo": "Ampliación de opciones de formato y bordes (L12)",
+    "paraQueSirve": "El funcionamiento es simple, solamente seleccionamos la opción a activar, vemos la “vista previa” y si el resultado es correcto, pulsamos “a",
+    "paginaHtml": "temas/l12-ampliacion-formato.html"
+  },
+  {
+    "id": "l13-sombreado",
+    "grupo": "3. Formato de Celdas",
+    "nivel": "Intermedio",
+    "titulo": "Sombreado y relleno (L13)",
+    "paraQueSirve": "Lección 13 SOMBREADO Para finalizar la pantalla de ampliación de “formatos” y “herramientas”, tenemos la opción de “sombreado” que permite d",
+    "paginaHtml": "temas/l13-sombreado.html"
+  },
+  {
+    "id": "l14-insertar-imagenes",
+    "grupo": "4. Imágenes y Gráficos",
+    "nivel": "Intermedio",
+    "titulo": "Insertar imágenes (L14)",
+    "paraQueSirve": "Lección 14 INSERTAR IMÁGENES Desde la opción “Insertar“ vamos a seleccionar la opción “imágenes” Desde esta opción podremos insertar imágene",
+    "paginaHtml": "temas/l14-insertar-imagenes.html"
+  },
+  {
+    "id": "l15-herramientas-imagen",
+    "grupo": "4. Imágenes y Gráficos",
+    "nivel": "Intermedio",
+    "titulo": "Herramientas de formato imagen (L15)",
+    "paraQueSirve": "Los recuadros permiten modificar el tamaño.",
+    "paginaHtml": "temas/l15-herramientas-imagen.html"
+  },
+  {
+    "id": "l16-formato-imagen",
+    "grupo": "4. Imágenes y Gráficos",
+    "nivel": "Intermedio",
+    "titulo": "Tamaño y recorte de imagen (L16)",
+    "paraQueSirve": "Lección 16 FORMATO IMAGEN Para finalizar con las herramientas de “formato imagen” repasaremos las correspondientes a la parte derecha del me",
+    "paginaHtml": "temas/l16-formato-imagen.html"
+  },
+  {
+    "id": "l17-graficos-recomendados",
+    "grupo": "4. Imágenes y Gráficos",
+    "nivel": "Intermedio",
+    "titulo": "Creación de gráficos recomendados (L17)",
+    "paraQueSirve": "Lección 17 CREACIÓN DE GRÁFICOS RECOMENDADOS",
+    "paginaHtml": "temas/l17-graficos-recomendados.html"
+  },
+  {
+    "id": "l18-graficos-manuales",
+    "grupo": "4. Imágenes y Gráficos",
+    "nivel": "Intermedio",
+    "titulo": "Creación de gráficos manuales (L18)",
+    "paraQueSirve": "Lección 18 CREACIÓN DE GRÁFICOS DE FORMA MANUAL Para la creación de gráficos tenemos las opciones habituales para seleccionar de forma manua",
+    "paginaHtml": "temas/l18-graficos-manuales.html"
+  },
+  {
+    "id": "l19-grafico-diseno-1",
+    "grupo": "4. Imágenes y Gráficos",
+    "nivel": "Intermedio",
+    "titulo": "Herramientas de gráfico: Diseño I (L19)",
+    "paraQueSirve": "Y de forma automática aparece el grafico junto a la hoja de cálculo.",
+    "paginaHtml": "temas/l19-grafico-diseno-1.html"
+  },
+  {
+    "id": "l20-grafico-diseno-2",
+    "grupo": "4. Imágenes y Gráficos",
+    "nivel": "Intermedio",
+    "titulo": "Herramientas de gráfico: Diseño II (L20)",
+    "paraQueSirve": "Lección 20 HERRAMIENTAS DE GRAFICO  – DISEÑO 2 La siguiente herramienta correspondiente a las opciones de “herramientas de gráficos”, la enc",
+    "paginaHtml": "temas/l20-grafico-diseno-2.html"
+  },
+  {
+    "id": "l21-grafico-formato-1",
+    "grupo": "4. Imágenes y Gráficos",
+    "nivel": "Intermedio",
+    "titulo": "Herramientas de gráfico: Formato I (L21)",
+    "paraQueSirve": "En la pantalla anterior podemos activar o desactivar tanto las “series” como las “categorías” que queremos que nos muestre en el gráfico, a ",
+    "paginaHtml": "temas/l21-grafico-formato-1.html"
+  },
+  {
+    "id": "l22-grafico-formato-2",
+    "grupo": "4. Imágenes y Gráficos",
+    "nivel": "Intermedio",
+    "titulo": "Herramientas de gráfico: Formato II (L22)",
+    "paraQueSirve": "Lección 22 HERRAMIENTAS DE GRAFICO - FORMATO GRAFICO 2 Para finalizar con las herramientas de personalización del aspecto de los diferentes ",
+    "paginaHtml": "temas/l22-grafico-formato-2.html"
+  },
+  {
+    "id": "l23-wordart",
+    "grupo": "5. Diseño, Impresión y Revisión",
+    "nivel": "Intermedio",
+    "titulo": "WordArt y cuadros de texto (L23)",
+    "paraQueSirve": "Lección 23 WORDART Microsoft Excel dispone de una opción que nos permite escribir textos con un formato más “espectacular” que el conseguido",
+    "paginaHtml": "temas/l23-wordart.html"
+  },
+  {
+    "id": "l24-diseno-pagina",
+    "grupo": "5. Diseño, Impresión y Revisión",
+    "nivel": "Intermedio",
+    "titulo": "Diseño de página e impresión (L24)",
+    "paraQueSirve": "Lección 24 DISEÑO DE PÁGINA Esta opción de la línea de menú, permite especificar todos los aspectos referentes a la página en la que creamos",
+    "paginaHtml": "temas/l24-diseno-pagina.html"
+  },
+  {
+    "id": "l25-galeria-funciones",
+    "grupo": "6. Funciones y Análisis de Datos",
+    "nivel": "Intermedio",
+    "titulo": "Galería de funciones de cálculo (L25)",
+    "paraQueSirve": "Lección 25 GALERÍA DE FUNCIONES DE CÁLCULO",
+    "paginaHtml": "temas/l25-galeria-funciones.html"
+  },
+  {
+    "id": "l26-ordenar-datos",
+    "grupo": "6. Funciones y Análisis de Datos",
+    "nivel": "Intermedio",
+    "titulo": "Ordenar datos (L26)",
+    "paraQueSirve": "Lección 26 ORDENAR DATOS La siguiente opción de la línea de menú principal es la opción titulada “Datos”, desde esta opción podemos manipula",
+    "paginaHtml": "temas/l26-ordenar-datos.html"
+  },
+  {
+    "id": "l27-filtro-datos",
+    "grupo": "6. Funciones y Análisis de Datos",
+    "nivel": "Intermedio",
+    "titulo": "Filtro de datos y revisión (L27)",
+    "paraQueSirve": "Lección 27 FILTRO DE DATOS Continuando con las herramientas del menú “Datos”, veremos las siguientes opciones también de uso frecuente,",
+    "paginaHtml": "temas/l27-filtro-datos.html"
+  },
+  {
+    "id": "l28-comentarios-proteccion",
+    "grupo": "5. Diseño, Impresión y Revisión",
+    "nivel": "Intermedio",
+    "titulo": "Comentarios y protección de hojas (L28)",
+    "paraQueSirve": "Lección 28 COMENTARIOS Con la continuación de la opción de la línea de menú “Revisar”, el siguiente grupo de opciones es la correspondiente ",
+    "paginaHtml": "temas/l28-comentarios-proteccion.html"
+  },
+  {
+    "id": "l29-opciones-vista",
+    "grupo": "5. Diseño, Impresión y Revisión",
+    "nivel": "Intermedio",
+    "titulo": "Opciones de Vista (L29)",
+    "paraQueSirve": "Lección 29 OPCIONES DE “VISTA” La última opción de la línea de menú de Microsoft Excel a estudiar es la titulada “Vista”. Desde estas herram",
+    "paginaHtml": "temas/l29-opciones-vista.html"
+  },
+  {
+    "id": "l30-propuesta-ejercicio",
+    "grupo": "7. Práctica Integradora",
+    "nivel": "Práctica",
+    "titulo": "Propuesta de ejercicio final",
+    "paraQueSirve": "Propuesta de ejercicio El objetivo principal de este ejercicio es practicar la introducción de cálculos simples, la duplicidad de fórmulas y",
+    "paginaHtml": "temas/l30-propuesta-ejercicio.html"
   }
 ]
