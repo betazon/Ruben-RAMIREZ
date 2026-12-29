@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Manual PDF Interactivo — Profesor Experto de Excel</title>
+  <title>Manual PDF Interactivo — Rubén Alberto Ramírez</title>
   <style>
     :root {
       --bg: #eef4fb;
@@ -22,8 +22,6 @@
       --green-soft: #f0fdf4;
       --amber: #b45309;
       --amber-soft: #fffbeb;
-      --code-bg: #0f172a;
-      --code-ink: #e2e8f0;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -38,18 +36,17 @@
 
     .app-shell {
       display: grid;
-      grid-template-columns: 310px 1fr;
+      grid-template-columns: 325px 1fr;
       min-height: 100vh;
     }
 
-    /* Sidebar */
     aside.sidebar {
       background: var(--surface);
       border-right: 2px solid var(--blue-frame);
-      padding: 20px 16px;
+      padding: 18px 14px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       position: sticky;
       top: 0;
       height: 100vh;
@@ -64,16 +61,8 @@
       border: 1.5px solid var(--blue-frame);
     }
 
-    .brand-box h2 {
-      font-size: 18px;
-      color: var(--blue-dark);
-      margin-bottom: 4px;
-    }
-
-    .brand-box p {
-      font-size: 13px;
-      color: var(--muted);
-    }
+    .brand-box h2 { font-size: 18px; color: var(--blue-dark); margin-bottom: 3px; }
+    .brand-box p { font-size: 12.5px; color: var(--muted); }
 
     .search-input {
       width: 100%;
@@ -90,85 +79,98 @@
       border-color: var(--blue-mid);
     }
 
+    .sidebar-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .btn-side {
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1.5px solid var(--blue-frame);
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-side.primary {
+      background: var(--blue-mid);
+      color: #ffffff;
+      border-color: var(--blue-dark);
+      grid-column: 1 / -1;
+    }
+
+    .status-pill {
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
     .topic-group-title {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.03em;
       color: var(--blue-dark);
-      text-decoration: underline;
-      text-decoration-color: var(--blue-mid);
-      text-underline-offset: 4px;
-      text-decoration-thickness: 2px;
-      margin: 14px 0 8px 4px;
-      padding-bottom: 4px;
-      border-bottom: 1px solid #dbeafe;
+      margin: 12px 0 6px 4px;
+      padding-bottom: 3px;
+      border-bottom: 1.5px solid #dbeafe;
     }
 
     .topic-btn {
       width: 100%;
       text-align: left;
-      padding: 10px 12px;
+      padding: 9px 11px;
       border: 1.5px solid #e2e8f0;
       border-radius: 10px;
       background: var(--surface);
       color: var(--ink);
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       transition: all 0.15s ease;
     }
 
-    .topic-btn:hover {
-      background: var(--blue-soft);
-      border-color: var(--blue-frame);
-    }
-
+    .topic-btn:hover,
     .topic-btn.active {
       background: var(--blue-soft);
-      color: var(--blue-dark);
       border-color: var(--blue-mid);
-      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.14);
-    }
-
-    .topic-num {
-      color: var(--blue);
-      font-weight: 800;
-      margin-right: 4px;
+      color: var(--blue-dark);
     }
 
     .topic-pill {
-      font-size: 11px;
-      padding: 3px 8px;
+      font-size: 10.5px;
+      padding: 2px 7px;
       border-radius: 999px;
-      background: var(--surface-alt);
-      color: var(--muted);
+      background: var(--blue-mid);
+      color: #ffffff;
       white-space: nowrap;
     }
 
-    .topic-btn.active .topic-pill {
-      background: var(--blue-mid);
-      color: #ffffff;
-    }
+    .topic-pill.local { background: var(--green); }
 
     .sidebar-footer {
       margin-top: auto;
-      padding-top: 14px;
+      padding-top: 12px;
       border-top: 2px solid #dbeafe;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
     }
 
     .side-link {
       display: block;
       text-align: center;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border-radius: 10px;
       font-size: 14px;
       font-weight: 700;
@@ -178,255 +180,97 @@
       border: 1.5px solid var(--blue-frame);
     }
 
-    .side-link:hover {
-      background: #dbeafe;
-    }
-
-    /* Main Workspace */
-    .main-area {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      background: var(--workspace-bg);
-    }
+    .main-area { display: flex; flex-direction: column; min-width: 0; background: var(--workspace-bg); }
 
     header.topbar {
       background: var(--surface);
       border-bottom: 2px solid var(--blue-frame);
-      padding: 14px 24px;
+      padding: 12px 20px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       position: sticky;
       top: 0;
       z-index: 10;
     }
 
-    .mode-tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .mode-tabs, .actions-bar { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .mode-btn {
-      padding: 10px 16px;
+      padding: 9px 14px;
       border-radius: 10px;
       border: 1.5px solid var(--border);
       background: var(--surface-alt);
       color: var(--ink);
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
-    .mode-btn.active {
-      background: var(--blue-mid);
-      color: #ffffff;
-      border-color: var(--blue-dark);
-    }
+    .mode-btn.active { background: var(--blue-mid); color: #ffffff; border-color: var(--blue-dark); }
 
-    .actions-bar {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .btn-pdf {
-      padding: 10px 16px;
+    .btn-link, .btn-pdf {
+      padding: 9px 14px;
       border-radius: 10px;
-      border: none;
-      background: var(--green);
-      color: #ffffff;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
+      text-decoration: none;
       cursor: pointer;
+      border: none;
     }
 
-    .btn-pdf:hover {
-      background: #166534;
-    }
-
+    .btn-link { background: var(--blue-soft); color: var(--blue-dark); border: 1.5px solid var(--blue-frame); }
+    .btn-pdf { background: var(--green); color: #ffffff; }
     .btn-toggle-nav {
       display: none;
-      padding: 9px 13px;
+      padding: 8px 12px;
       border-radius: 10px;
       border: 1.5px solid var(--blue-frame);
       background: var(--blue-soft);
       color: var(--blue-dark);
-      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    /* Central Board */
-    main.pizarra {
-      padding: 24px;
-      max-width: 1040px;
-      width: 100%;
-      margin: 0 auto;
-    }
+    main.pizarra { padding: 20px; max-width: 1120px; width: 100%; margin: 0 auto; }
 
     .board-card {
       background: var(--surface);
       border: 2.5px solid var(--blue-frame);
       border-radius: 18px;
-      padding: 26px;
+      padding: 22px;
       box-shadow: 0 6px 18px rgba(29, 78, 216, 0.08);
-      margin-bottom: 18px;
-    }
-
-    .lesson-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-      padding-bottom: 12px;
-      border-bottom: 2px solid #e2e8f0;
     }
 
     .badge {
       display: inline-block;
-      padding: 5px 12px;
+      padding: 4px 12px;
       border-radius: 8px;
       font-size: 12px;
       font-weight: 800;
       background: var(--blue-soft);
       color: var(--blue-dark);
       border: 1px solid var(--blue-frame);
-      text-decoration: underline;
-      text-underline-offset: 2px;
-      margin-bottom: 8px;
-    }
-
-    h1.lesson-title {
-      font-size: 26px;
-      color: var(--ink);
-    }
-
-    .para-que-sirve {
-      background: var(--blue-soft);
-      border: 1.5px solid var(--blue-frame);
-      border-left: 6px solid var(--blue-mid);
-      padding: 16px 18px;
-      border-radius: 12px;
-      margin-bottom: 20px;
-      font-size: 15px;
-    }
-
-    .para-que-sirve strong {
-      display: block;
-      color: var(--blue-dark);
-      text-decoration: underline;
-      text-underline-offset: 3px;
       margin-bottom: 6px;
-      font-size: 13px;
-      text-transform: uppercase;
     }
 
-    .section-heading {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--blue-dark);
-      text-decoration: underline;
-      text-decoration-color: var(--blue-frame);
-      text-underline-offset: 4px;
-      margin-bottom: 8px;
-    }
+    h1.lesson-title { font-size: 24px; color: var(--blue-dark); margin-bottom: 4px; }
+    .meta-line { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
 
-    .syntax-box {
-      background: var(--code-bg);
-      color: var(--code-ink);
-      padding: 15px 18px;
-      border-radius: 12px;
-      border: 2px solid #1e293b;
-      font-family: Consolas, Monaco, monospace;
-      font-size: 15px;
-      overflow-x: auto;
-      margin: 10px 0 16px;
-    }
-
-    .arg-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .arg-item {
-      border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 12px 14px;
-      background: var(--surface-alt);
-      font-size: 14px;
-    }
-
-    .arg-item code {
-      font-weight: 800;
-      color: var(--blue-dark);
-      font-size: 14px;
-    }
-
-    /* Examples Switcher */
-    .level-bar {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-
-    .level-btn {
-      padding: 8px 14px;
-      border-radius: 10px;
-      border: 1.5px solid var(--blue-frame);
-      background: var(--blue-soft);
-      color: var(--blue-dark);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .level-btn.active {
-      background: var(--blue-mid);
-      color: #ffffff;
-      border-color: var(--blue-dark);
-    }
-
-    table.data-grid {
+    .pdf-frame {
       width: 100%;
-      border-collapse: collapse;
-      margin: 12px 0 16px;
-      font-size: 14px;
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    table.data-grid th,
-    table.data-grid td {
-      border: 1px solid var(--border);
-      padding: 9px 12px;
-      text-align: left;
-    }
-
-    table.data-grid th {
-      background: var(--blue-soft);
-      color: var(--blue-dark);
-      font-weight: 800;
-    }
-
-    .trap-box {
-      background: var(--amber-soft);
-      border: 1.5px solid #fcd34d;
-      border-left: 6px solid var(--amber);
-      padding: 14px 16px;
+      height: 76vh;
+      min-height: 540px;
+      border: 2px solid var(--blue-frame);
       border-radius: 12px;
-      font-size: 14px;
-      margin-top: 12px;
+      background: #ffffff;
     }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 10px; }
+    .info-box { border: 1.5px solid var(--blue-frame); background: var(--blue-soft); border-radius: 12px; padding: 16px; }
+    .info-box h3 { color: var(--blue-dark); font-size: 16px; margin-bottom: 6px; }
 
     .exercise-box {
       background: var(--green-soft);
@@ -434,87 +278,57 @@
       border-left: 6px solid var(--green);
       border-radius: 12px;
       padding: 18px;
-      margin-top: 12px;
     }
 
     .btn-mini {
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: 9px;
       border: 1.5px solid var(--border);
       background: var(--surface);
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      margin-right: 8px;
-      margin-top: 12px;
-    }
-
-    .btn-mini:hover {
-      background: var(--surface-alt);
+      margin: 12px 8px 0 0;
     }
 
     .hidden-panel {
       display: none;
       margin-top: 12px;
-      padding: 14px;
+      padding: 12px 14px;
       border-radius: 10px;
       background: var(--surface);
       border: 1.5px dashed #64748b;
       font-size: 14px;
     }
 
-    .page-frame {
-      width: 100%;
-      min-height: 68vh;
-      border: 2px solid var(--blue-frame);
-      border-radius: 12px;
-      background: #ffffff;
+    .notice-amber {
       margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--amber-soft);
+      border-left: 5px solid var(--amber);
+      font-size: 13px;
     }
 
-    /* PDF / Print Styling */
     @media print {
-      aside.sidebar,
-      header.topbar,
-      .btn-mini,
-      .level-bar,
-      .no-print {
-        display: none !important;
-      }
-      .app-shell {
-        display: block;
-      }
-      main.pizarra {
-        padding: 0;
-        max-width: 100%;
-      }
-      .board-card {
-        box-shadow: none;
-        border: 1.5px solid #94a3b8;
-        page-break-inside: avoid;
-      }
-      .hidden-panel {
-        display: block !important;
-      }
+      aside.sidebar, header.topbar, .btn-mini, .notice-amber { display: none !important; }
+      .app-shell { display: block; }
+      main.pizarra { padding: 0; max-width: 100%; }
+      .board-card { box-shadow: none; border: 1.5px solid #94a3b8; }
+      .hidden-panel { display: block !important; }
     }
 
     @media (max-width: 820px) {
-      .app-shell {
-        grid-template-columns: 1fr;
-      }
+      .app-shell { grid-template-columns: 1fr; }
       aside.sidebar {
         position: fixed;
-        left: -320px;
-        width: 300px;
+        left: -340px;
+        width: 320px;
         z-index: 30;
         transition: left 0.2s ease;
       }
-      aside.sidebar.open {
-        left: 0;
-      }
-      .btn-toggle-nav {
-        display: inline-block;
-      }
+      aside.sidebar.open { left: 0; }
+      .btn-toggle-nav { display: inline-block; }
     }
   </style>
 </head>
@@ -523,11 +337,20 @@
     <aside class="sidebar" id="sidebar">
       <div class="brand-box">
         <h2>Manual PDF · Excel</h2>
-        <p>Pizarra práctica · Admin, Comercio y Bancos</p>
+        <p>Rubén Alberto Ramírez · a.rubenramirez@gmail.com</p>
       </div>
 
-      <input type="text" id="topicSearch" class="search-input" placeholder="Buscar función o tema...">
+      <input type="text" id="topicSearch" class="search-input" placeholder="Buscar clase o PDF...">
 
+      <div class="sidebar-actions">
+        <button class="btn-side primary" id="btnAddPdfs">+ Agregar PDFs (ver ahora)</button>
+        <button class="btn-side" id="btnSyncTemas">↻ Leer temas</button>
+        <button class="btn-side" id="btnExportJson">Guardar indice.json</button>
+      </div>
+
+      <input type="file" id="pdfPicker" accept="application/pdf,.pdf" multiple hidden>
+
+      <div class="status-pill" id="statusPill">Cargando índice de PDFs...</div>
       <div id="sidebarList"></div>
 
       <div class="sidebar-footer">
@@ -538,14 +361,16 @@
     <div class="main-area">
       <header class="topbar">
         <div class="mode-tabs">
-          <button class="btn-toggle-nav" id="toggleNavBtn">☰ Temas</button>
-          <button class="mode-btn active" data-mode="explicacion">1. Explicación</button>
-          <button class="mode-btn" data-mode="ejemplo">2. Ejemplo</button>
+          <button class="btn-toggle-nav" id="toggleNavBtn">☰ Clases</button>
+          <button class="mode-btn active" data-mode="pdf">1. Ver PDF</button>
+          <button class="mode-btn" data-mode="enfoque">2. Bancario y Comercio</button>
           <button class="mode-btn" data-mode="ejercicio">3. Ejercicio</button>
         </div>
 
         <div class="actions-bar">
-          <button class="btn-pdf" id="printPdfBtn">📄 Generar / Guardar PDF</button>
+          <a id="openPdfTab" class="btn-link" href="#" target="_blank" rel="noopener">Abrir PDF</a>
+          <a id="downloadPdfBtn" class="btn-pdf" href="#" download>⬇ Descargar PDF</a>
+          <button class="btn-link" id="printBtn" type="button">🖨 Imprimir</button>
         </div>
       </header>
 
@@ -554,351 +379,110 @@
   </div>
 
   <script>
-    const CLASES_BASE = [
-      {
-        id: "sumar-si-conjunto",
-        grupo: "Agregación y Control",
-        nivel: "Intermedio",
-        titulo: "SUMAR.SI.CONJUNTO",
-        paraQueSirve: "Suma montos de una planilla solo cuando se cumplen varias condiciones a la vez (por ejemplo: ventas de una sucursal con un medio de pago, gastos pagados de un área o movimientos bancarios entre dos fechas).",
-        sintaxis: "=SUMAR.SI.CONJUNTO(rango_suma; rango_criterio1; criterio1; [rango_criterio2; criterio2]; ...)",
-        argumentos: [
-          { arg: "rango_suma", desc: "Columna numérica que querés sumar (va PRIMERO, a diferencia de SUMAR.SI)." },
-          { arg: "rango_criterio1", desc: "Columna donde se evalúa la primera condición." },
-          { arg: "criterio1", desc: 'Condición: texto entre comillas, celda o operador como ">=1000".' }
-        ],
-        trampaComun: "Si todos los rangos no tienen la misma cantidad de filas, Excel devuelve #¡VALOR! y si los números vienen como texto, no los suma.",
-        ejemplos: [
-          {
-            nivel: "Nivel 1 · Básico (Comercio)",
-            contexto: "Ventas del día por sucursal y medio de pago.",
-            columnas: ["Sucursal", "Medio Pago", "Importe"],
-            filas: [
-              ["Centro", "Efectivo", "$ 45.000"],
-              ["Norte", "Transferencia", "$ 82.000"],
-              ["Centro", "Efectivo", "$ 53.000"],
-              ["Sur", "Tarjeta", "$ 61.000"]
-            ],
-            formula: '=SUMAR.SI.CONJUNTO(C2:C5; A2:A5; "Centro"; B2:B5; "Efectivo")',
-            resultado: "$ 98.000",
-            explicacion: "Suma solo las filas donde Sucursal es 'Centro' y Medio Pago es 'Efectivo'."
-          },
-          {
-            nivel: "Nivel 2 · Intermedio (Administración)",
-            contexto: "Órdenes de pago pendientes de un área que superan $ 50.000.",
-            columnas: ["Área", "Estado", "Importe"],
-            filas: [
-              ["Logística", "Pendiente", "$ 85.000"],
-              ["Administración", "Pagada", "$ 62.000"],
-              ["Logística", "Pendiente", "$ 35.000"],
-              ["Logística", "Pagada", "$ 110.000"]
-            ],
-            formula: '=SUMAR.SI.CONJUNTO(C2:C5; A2:A5; "Logística"; B2:B5; "Pendiente"; C2:C5; ">50000")',
-            resultado: "$ 85.000",
-            explicacion: "Filtra por área, estado y además aplica un criterio numérico mayor a 50000."
-          },
-          {
-            nivel: "Nivel 3 · Avanzado (Bancos)",
-            contexto: "Créditos conciliados dentro de un rango de fechas (Desde en G2, Hasta en H2).",
-            columnas: ["Fecha", "Tipo", "Estado", "Monto"],
-            filas: [
-              ["02/03/2026", "Crédito", "Conciliado", "$ 250.000"],
-              ["10/03/2026", "Crédito", "Conciliado", "$ 410.000"],
-              ["15/03/2026", "Crédito", "Pendiente", "$ 190.000"],
-              ["28/03/2026", "Crédito", "Conciliado", "$ 300.000"]
-            ],
-            formula: '=SUMAR.SI.CONJUNTO(D2:D5; B2:B5; "Crédito"; C2:C5; "Conciliado"; A2:A5; ">="&G2; A2:A5; "<="&H2)',
-            resultado: "$ 710.000 (si G2=05/03/2026 y H2=20/03/2026)",
-            explicacion: 'Usa la columna Fecha dos veces con ">=" y "<=" unidos con & a celdas de fecha.'
-          }
-        ],
-        ejercicio: {
-          consigna: "En una planilla de caja de comercio, tenés Sucursal en B2:B20, Rubro en C2:C20 y Total Venta en D2:D20. Calculá cuánto se vendió en Sucursal 'Norte' del rubro 'Ferretería'.",
-          pista: 'El primer argumento es la columna que sumás (D2:D20). Luego van dos pares: B2:B20 con "Norte" y C2:C20 con "Ferretería".',
-          solucion: '=SUMAR.SI.CONJUNTO(D2:D20; B2:B20; "Norte"; C2:C20; "Ferretería")'
-        }
-      },
-      {
-        id: "contar-si-conjunto",
-        grupo: "Agregación y Control",
-        nivel: "Intermedio",
-        titulo: "CONTAR.SI.CONJUNTO",
-        paraQueSirve: "Cuenta cuántas filas o transacciones cumplen simultáneamente múltiples condiciones (ideal para controlar rechazos bancarios, facturas activas o transferencias repetidas).",
-        sintaxis: "=CONTAR.SI.CONJUNTO(rango_criterios1; criterio1; [rango_criterios2; criterio2]; ...)",
-        argumentos: [
-          { arg: "rango_criterios1", desc: "Primera columna donde Excel busca la condición (no lleva rango de suma)." },
-          { arg: "criterio1", desc: "Condición que deben cumplir las celdas del primer rango (texto, número, fecha o celda)." },
-          { arg: "[rango_criterios2; criterio2]", desc: "Pares adicionales de columna y condición con la misma cantidad de filas." }
-        ],
-        trampaComun: "Si ponés la columna de importes adentro, CONTAR.SI.CONJUNTO cuenta cantidad de operaciones, nunca suma pesos.",
-        ejemplos: [
-          {
-            nivel: "Nivel 1 · Básico (Comercio)",
-            contexto: "Contar cuántos pedidos entregó la sucursal 'Norte' mediante 'Envío Domicilio'.",
-            columnas: ["Pedido", "Sucursal", "Entrega", "Monto"],
-            filas: [
-              ["P-101", "Norte", "Envío Domicilio", "$ 45.000"],
-              ["P-102", "Norte", "Retiro Local", "$ 22.000"],
-              ["P-103", "Sur", "Envío Domicilio", "$ 61.000"],
-              ["P-104", "Norte", "Envío Domicilio", "$ 38.000"]
-            ],
-            formula: '=CONTAR.SI.CONJUNTO(B2:B5; "Norte"; C2:C5; "Envío Domicilio")',
-            resultado: "2 pedidos",
-            explicacion: "Cuenta las filas donde Sucursal es 'Norte' y Entrega es 'Envío Domicilio'."
-          },
-          {
-            nivel: "Nivel 2 · Intermedio (Administración)",
-            contexto: "Contar facturas distintas de 'Anulada' que superan los $ 100.000.",
-            columnas: ["Factura", "Estado", "Importe"],
-            filas: [
-              ["FC-201", "Pendiente", "$ 140.000"],
-              ["FC-202", "Anulada", "$ 250.000"],
-              ["FC-203", "Pagada", "$ 115.000"],
-              ["FC-204", "Pendiente", "$ 80.000"]
-            ],
-            formula: '=CONTAR.SI.CONJUNTO(B2:B5; "<>Anulada"; C2:C5; ">100000")',
-            resultado: "2 facturas (FC-201 y FC-203)",
-            explicacion: 'El operador "<>" excluye facturas anuladas y ">100000" filtra por monto.'
-          },
-          {
-            nivel: "Nivel 3 · Avanzado (Bancos)",
-            contexto: "Detectar si un mismo CBU destino recibió el mismo importe exacto más de una vez.",
-            columnas: ["ID_Tx", "CBU_Destino", "Importe"],
-            filas: [
-              ["TX-01", "01700991...", "$ 150.000"],
-              ["TX-02", "07200412...", "$ 85.000"],
-              ["TX-03", "01700991...", "$ 150.000"]
-            ],
-            formula: "=CONTAR.SI.CONJUNTO($B$2:$B$4; B2; $C$2:$C$4; C2)",
-            resultado: "2 en TX-01 y TX-03",
-            explicacion: "Cualquier valor mayor a 1 alerta una posible operación duplicada."
-          }
-        ],
-        ejercicio: {
-          consigna: 'En un listado de débitos (A2:D50), contá cuántos rechazos (Estado en C2:C50 = "Rechazado") ocurrieron por "Fondos Insuficientes" (Motivo en D2:D50).',
-          pista: "Completá dos pares de criterios sobre las columnas C y D.",
-          solucion: '=CONTAR.SI.CONJUNTO(C2:C50; "Rechazado"; D2:D50; "Fondos Insuficientes")'
-        }
-      },
-      {
-        id: "buscarx",
-        grupo: "Búsqueda y Cruces",
-        nivel: "Intermedio",
-        titulo: "BUSCARX (XLOOKUP)",
-        paraQueSirve: "Busca un dato (código de producto, CUIT, número de comprobante o legajo) en una columna y devuelve el valor correspondiente de otra columna sin importar si está a la izquierda o a la derecha.",
-        sintaxis: "=BUSCARX(valor_buscado; matriz_busqueda; matriz_devuelta; [si_no_se_encuentra]; [coincidencia]; [modo_busqueda])",
-        argumentos: [
-          { arg: "valor_buscado", desc: "Lo que querés encontrar (ej. código en A2)." },
-          { arg: "matriz_busqueda", desc: "Columna donde buscás ese valor." },
-          { arg: "matriz_devuelta", desc: "Columna de la que querés traer el resultado." },
-          { arg: "si_no_se_encuentra", desc: 'Texto amigable (ej. "No encontrado") si no existe el dato.' }
-        ],
-        trampaComun: "Si hay códigos repetidos en la tabla de referencia, BUSCARX devuelve el primero que encuentra; conviene validar códigos únicos.",
-        ejemplos: [
-          {
-            nivel: "Nivel 1 · Básico (Comercio)",
-            contexto: "Traer el precio de lista a partir del código de artículo.",
-            columnas: ["Código", "Artículo", "Precio"],
-            filas: [
-              ["A-10", "Cinta aisladora", "$ 2.400"],
-              ["A-11", "Toma doble", "$ 4.800"],
-              ["A-12", "Lámpara LED", "$ 3.900"]
-            ],
-            formula: '=BUSCARX("A-11"; A2:A4; C2:C4; "Sin código")',
-            resultado: "$ 4.800",
-            explicacion: "Busca 'A-11' en A2:A4 y devuelve el valor de C2:C4."
-          },
-          {
-            nivel: "Nivel 2 · Intermedio (Administración)",
-            contexto: "Consultar condición de pago de un proveedor evitando #N/A.",
-            columnas: ["CUIT", "Proveedor", "Condición"],
-            filas: [
-              ["30-71001122-9", "Papelera Sur", "30 días"],
-              ["30-71003344-1", "Fletes del Valle", "Contado"]
-            ],
-            formula: '=BUSCARX(E2; A2:A3; C2:C3; "Revisar CUIT")',
-            resultado: "Depende del CUIT en E2",
-            explicacion: "Si el CUIT en E2 no figura, muestra 'Revisar CUIT' en vez de #N/A."
-          },
-          {
-            nivel: "Nivel 3 · Avanzado (Bancos)",
-            contexto: "Cruzar movimientos bancarios contra registro interno por N° de operación.",
-            columnas: ["N° Op", "Importe Banco", "Estado Cruce"],
-            filas: [
-              ["OP-881", "$ 145.000", "Registrado"],
-              ["OP-882", "$ 320.000", "Registrado"]
-            ],
-            formula: "=BUSCARX(A2; Tabla_Interna[Nro_Op]; Tabla_Interna[Importe]; 0)",
-            resultado: "Importe registrado o 0",
-            explicacion: "Permite comparar directamente el importe del banco contra el registro interno."
-          }
-        ],
-        ejercicio: {
-          consigna: 'Tenés N° de Factura en A2:A50 y Cliente en D2:D50. En la celda G2 ingresás un N° de Factura. Escribí una fórmula que traiga el Cliente y muestre "Factura inexistente" si no aparece.',
-          pista: "Completá el cuarto argumento opcional de BUSCARX con el texto entre comillas.",
-          solucion: '=BUSCARX(G2; A2:A50; D2:D50; "Factura inexistente")'
-        }
-      },
-      {
-        id: "si-y-o",
-        grupo: "Lógica y Reglas de Negocio",
-        nivel: "Básico-Intermedio",
-        titulo: "SI + Y / O",
-        paraQueSirve: "Aplica reglas de decisión automática en planillas: aprobar o rechazar crédito, calcular descuentos o alertar vencimientos cuando se cumplen todas (Y) o al menos una (O) condición.",
-        sintaxis: "=SI(Y(cond1; cond2); valor_si_verdadero; valor_si_falso)",
-        argumentos: [
-          { arg: "Y(cond1; cond2)", desc: "Devuelve VERDADERO solo si TODAS las condiciones se cumplen." },
-          { arg: "O(cond1; cond2)", desc: "Devuelve VERDADERO si AL MENOS UNA condición se cumple." },
-          { arg: "valor_si_verdadero / falso", desc: "Resultado cuando la prueba lógica es verdadera o falsa." }
-        ],
-        trampaComun: "Confundir Y con O al redactar la regla en voz alta: 'pagada Y vencida' es distinto de 'impaga O vencida'.",
-        ejemplos: [
-          {
-            nivel: "Nivel 1 · Básico (Comercio)",
-            contexto: "Bonificación del 10 % si compra en efectivo y supera $ 50.000.",
-            columnas: ["Medio", "Subtotal", "Aplica Desc."],
-            filas: [
-              ["Efectivo", "$ 65.000", "Sí"],
-              ["Efectivo", "$ 25.000", "No"],
-              ["Tarjeta", "$ 80.000", "No"]
-            ],
-            formula: '=SI(Y(A2="Efectivo"; B2>50000); "Sí"; "No")',
-            resultado: "Sí en la primera fila",
-            explicacion: "Exige ambas condiciones juntas: pago en efectivo y monto mayor a 50.000."
-          },
-          {
-            nivel: "Nivel 2 · Intermedio (Administración)",
-            contexto: "Marcar 'Urgente' si está Impaga O tiene más de 30 días de atraso.",
-            columnas: ["Estado", "Días Atraso", "Prioridad"],
-            filas: [
-              ["Impaga", "10", "Urgente"],
-              ["Pagada", "35", "Urgente"],
-              ["Pagada", "5", "Normal"]
-            ],
-            formula: '=SI(O(A2="Impaga"; B2>30); "Urgente"; "Normal")',
-            resultado: "Urgente en filas 1 y 2",
-            explicacion: "Con O alcanza con que se cumpla una sola de las dos alertas."
-          },
-          {
-            nivel: "Nivel 3 · Avanzado (Bancos)",
-            contexto: "Evaluación de carpeta: límite aprobado si antigüedad >= 12 meses Y sin mora.",
-            columnas: ["Antigüedad (meses)", "Mora Activa", "Evaluación"],
-            filas: [
-              ["18", "No", "Aprobado"],
-              ["6", "No", "Revisar"],
-              ["24", "Sí", "Revisar"]
-            ],
-            formula: '=SI(Y(A2>=12; B2="No"); "Aprobado"; "Revisar")',
-            resultado: "Aprobado solo en fila 1",
-            explicacion: "Combina comparación numérica con validación de texto."
-          }
-        ],
-        ejercicio: {
-          consigna: 'En una planilla de cobranzas, Estado está en C2 y Días Vencido en D2. Mostrá "Reclamar" si Estado es "Vencida" Y Días Vencido es mayor a 15; de lo contrario mostrá "Al día".',
-          pista: 'Usá SI con Y adentro: Y(C2="Vencida"; D2>15).',
-          solucion: '=SI(Y(C2="Vencida"; D2>15); "Reclamar"; "Al día")'
-        }
-      },
-      {
-        id: "que-es-una-celda",
-        grupo: "Fundamentos de Planilla",
-        nivel: "Básico",
-        titulo: "¿Qué es una celda?",
-        paraQueSirve: "Explica la unidad básica de toda planilla de cálculo: el casillero donde se cruzan una columna y una fila para guardar texto, números o fórmulas.",
-        sintaxis: "Referencia de celda = [Letra de Columna][Número de Fila] (ej: A1, C2)",
-        argumentos: [
-          { arg: "Columna", desc: "Franja vertical identificada con letras (A, B, C...)." },
-          { arg: "Fila", desc: "Franja horizontal identificada con números (1, 2, 3...)." },
-          { arg: "Contenido", desc: "Puede ser texto, valor numérico o una fórmula que empieza con '='." }
-        ],
-        trampaComun: "Mezclar varios datos distintos en una misma celda en vez de separar cada campo en su propia columna.",
-        ejemplos: [
-          {
-            nivel: "Nivel 1 · Básico (Administración)",
-            contexto: "Mesa de entrada con un dato por celda.",
-            columnas: ["N° Expediente", "Iniciador", "Monto"],
-            filas: [
-              ["EXP-001/2026", "María González", "$ 15.000"]
-            ],
-            formula: "=C2",
-            resultado: "$ 15.000",
-            explicacion: "Cada columna guarda un tipo de información distinto para poder ordenar o calcular después."
-          }
-        ],
-        ejercicio: {
-          consigna: "En una hoja en blanco, hacé clic en cualquier celda vacía, escribí tu nombre y presioná Enter para confirmar el dato.",
-          pista: "Al presionar Enter, el cursor baja automáticamente a la fila siguiente.",
-          solucion: "Celda confirmada con Enter (ej. en A1)."
-        }
-      }
-    ];
+    const REPO_OWNER = "betazon";
+    const REPO_NAME = "Ruben-RAMIREZ";
+    const REPO_BRANCH = "main";
+    const CARPETA_TEMAS = "temas";
 
-    let CLASES = [...CLASES_BASE];
-    let activeTopicId = CLASES[0].id;
-    let activeMode = "explicacion";
-    let activeExampleIdx = 0;
+    const blobUrlsLocales = new Map();
+    let clases = [];
+    let activeId = null;
+    let activeMode = "pdf";
 
     const sidebarList = document.getElementById("sidebarList");
     const boardContainer = document.getElementById("boardContainer");
     const topicSearch = document.getElementById("topicSearch");
     const sidebar = document.getElementById("sidebar");
+    const statusPill = document.getElementById("statusPill");
+    const pdfPicker = document.getElementById("pdfPicker");
 
-    function construirCatalogoNumerado(lista) {
-      const groups = [...new Set(lista.map(c => c.grupo || "General"))];
-      const numerados = [];
-      groups.forEach((group, gIdx) => {
-        const gNum = gIdx + 1;
-        const items = lista.filter(c => (c.grupo || "General") === group);
-        items.forEach((topic, tIdx) => {
-          numerados.push({
-            ...topic,
-            grupoNum: gNum,
-            itemNum: `${gNum}.${tIdx + 1}`
-          });
-        });
+    function parsearNombrePdf(nombreArchivo) {
+      const limpio = decodeURIComponent(nombreArchivo || "clase.pdf");
+      const sinExt = limpio.replace(/\.pdf$/i, "").replace(/[_-]+/g, " ").trim();
+      const match = sinExt.match(/^(?:m\d+\s+)?(?:ficha|lecci[oó]n|l)?\s*0*(\d+(?:[.,]\d+)?)\s*[—:-]?\s*(.*)$/i);
+      const codigo = match ? match[1].replace(",", ".") : "PDF";
+      const titulo = (match && match[2]) ? match[2].trim() : sinExt;
+      const numGrupo = codigo.includes(".") ? codigo.split(".")[0] : "General";
+      const grupo = numGrupo === "General" ? "Clases y guías PDF" : `Módulo ${numGrupo}`;
+
+      return {
+        id: limpio.toLowerCase(),
+        codigo,
+        grupo,
+        titulo: titulo || sinExt,
+        archivoPdf: `${CARPETA_TEMAS}/${limpio}`,
+        esLocal: false,
+        bancario: `Aplicación de "${titulo || sinExt}" en cajas, extractos y conciliaciones.`,
+        comercio: `Aplicación de "${titulo || sinExt}" en stock, remitos y listas de precios.`,
+        ejercicio: `Revisá el PDF "${titulo || sinExt}" y replicá el ejercicio práctico en una hoja nueva.`,
+        pista: "Mirá el recuadro de pasos y el Tip del profe dentro de la ficha.",
+        solucion: "Planilla verificada según la guía visual del PDF."
+      };
+    }
+
+    function ordenarClases(lista) {
+      return [...lista].sort((a, b) => {
+        const na = parseFloat(a.codigo);
+        const nb = parseFloat(b.codigo);
+        if (!Number.isNaN(na) && !Number.isNaN(nb) && na !== nb) return na - nb;
+        return a.titulo.localeCompare(b.titulo, "es");
       });
-      return numerados;
     }
 
-    function getActiveTopic() {
-      const catalog = construirCatalogoNumerado(CLASES);
-      return catalog.find(c => c.id === activeTopicId) || catalog[0];
+    function getUrlPdf(clase) {
+      if (!clase) return "#";
+      if (clase.esLocal) return blobUrlsLocales.get(clase.id) || "#";
+      const ruta = (clase.archivoPdf || "").startsWith(CARPETA_TEMAS + "/")
+        ? clase.archivoPdf
+        : `${CARPETA_TEMAS}/${clase.archivoPdf}`;
+      return encodeURI(ruta);
     }
 
-    function renderSidebar(filterText = "") {
-      const q = filterText.trim().toLowerCase();
-      const catalog = construirCatalogoNumerado(CLASES);
-      const filtered = catalog.filter(c =>
+    function syncLinks(clase) {
+      const openBtn = document.getElementById("openPdfTab");
+      const dlBtn = document.getElementById("downloadPdfBtn");
+      if (!clase) {
+        openBtn.href = "#";
+        dlBtn.href = "#";
+        return;
+      }
+      const url = getUrlPdf(clase);
+      openBtn.href = url;
+      dlBtn.href = url;
+      dlBtn.setAttribute("download", (clase.archivoPdf || "clase.pdf").split("/").pop());
+    }
+
+    function renderSidebar(filtro = "") {
+      const q = filtro.trim().toLowerCase();
+      const visibles = clases.filter(c =>
+        c.codigo.toLowerCase().includes(q) ||
         c.titulo.toLowerCase().includes(q) ||
-        c.itemNum.toLowerCase().includes(q) ||
-        (c.grupo || "").toLowerCase().includes(q) ||
-        (c.paraQueSirve || "").toLowerCase().includes(q)
+        c.grupo.toLowerCase().includes(q) ||
+        c.archivoPdf.toLowerCase().includes(q)
       );
 
-      const groups = [...new Set(filtered.map(c => c.grupo || "General"))];
       sidebarList.innerHTML = "";
-
-      if (filtered.length === 0) {
-        sidebarList.innerHTML = '<p style="font-size:13px;color:var(--muted);padding:8px;">Sin coincidencias.</p>';
+      if (!visibles.length) {
+        sidebarList.innerHTML = '<p style="font-size:13px;color:var(--muted);padding:8px;">No hay PDFs que coincidan.</p>';
         return;
       }
 
-      groups.forEach(group => {
-        const items = filtered.filter(c => (c.grupo || "General") === group);
-        const gNum = items[0].grupoNum;
+      const grupos = [...new Set(visibles.map(c => c.grupo))];
+      grupos.forEach(grupo => {
+        const h = document.createElement("div");
+        h.className = "topic-group-title";
+        h.textContent = grupo;
+        sidebarList.appendChild(h);
 
-        const gTitle = document.createElement("div");
-        gTitle.className = "topic-group-title";
-        gTitle.textContent = `${gNum}. ${group}`;
-        sidebarList.appendChild(gTitle);
-
-        items.forEach(topic => {
+        visibles.filter(c => c.grupo === grupo).forEach(clase => {
           const btn = document.createElement("button");
-          btn.className = "topic-btn" + (topic.id === activeTopicId ? " active" : "");
-          btn.innerHTML = `<span><span class="topic-num">${topic.itemNum}</span> ${topic.titulo}</span><span class="topic-pill">${topic.nivel || "Tema"}</span>`;
+          btn.className = "topic-btn" + (clase.id === activeId ? " active" : "");
+          const pill = clase.esLocal
+            ? '<span class="topic-pill local">LOCAL</span>'
+            : '<span class="topic-pill">PDF</span>';
+          btn.innerHTML = `<span>${clase.codigo} · ${clase.titulo}</span>${pill}`;
           btn.addEventListener("click", () => {
-            activeTopicId = topic.id;
-            activeExampleIdx = 0;
+            activeId = clase.id;
             renderSidebar(topicSearch.value);
             renderBoard();
             sidebar.classList.remove("open");
@@ -909,159 +493,191 @@
     }
 
     function renderBoard() {
-      const topic = getActiveTopic();
+      const clase = clases.find(c => c.id === activeId) || clases[0] || null;
+      if (clase) activeId = clase.id;
+      syncLinks(clase);
 
-      let bodyHtml = `
+      if (!clase) {
+        boardContainer.innerHTML = `
+          <div class="board-card">
+            <h1 class="lesson-title">Sin PDFs disponibles</h1>
+            <p class="meta-line">Verificá <code>${CARPETA_TEMAS}/indice.json</code> o usá <strong>+ Agregar PDFs</strong>.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const urlVisor = getUrlPdf(clase);
+      let body = "";
+
+      if (activeMode === "pdf") {
+        body = `
+          <iframe class="pdf-frame" src="${urlVisor}" title="${clase.titulo}"></iframe>
+          <div class="notice-amber">
+            ${clase.esLocal
+              ? "Vista previa local (solo en este navegador). Para publicarla, subí el PDF a <code>temas/</code> y actualizá <code>indice.json</code>."
+              : "Si el navegador bloquea el visor embebido (por ejemplo en <code>file://</code>), usá <strong>Abrir PDF</strong> o serví el sitio por HTTP / GitHub Pages."}
+          </div>
+        `;
+      } else if (activeMode === "enfoque") {
+        body = `
+          <div class="grid-2">
+            <div class="info-box"><h3>Ámbito Bancario</h3><p>${clase.bancario}</p></div>
+            <div class="info-box"><h3>Ámbito Comercio</h3><p>${clase.comercio}</p></div>
+          </div>
+        `;
+      } else {
+        body = `
+          <div class="exercise-box">
+            <h3 style="color:#14532d;margin-bottom:8px;">Consigna práctica</h3>
+            <p>${clase.ejercicio}</p>
+            <button class="btn-mini" id="btnPista" type="button">Ver pista</button>
+            <button class="btn-mini" id="btnSol" type="button">Ver verificación</button>
+            <div class="hidden-panel" id="panelPista"><strong>Pista:</strong> ${clase.pista}</div>
+            <div class="hidden-panel" id="panelSol"><strong>Verificación:</strong> ${clase.solucion}</div>
+          </div>
+        `;
+      }
+
+      boardContainer.innerHTML = `
         <div class="board-card">
-          <div class="lesson-header">
-            <div>
-              <span class="badge">${topic.grupoNum}. ${topic.grupo || "General"} · Nivel: ${topic.nivel || "Tema"}</span>
-              <h1 class="lesson-title">${topic.itemNum} · ${topic.titulo}</h1>
-            </div>
-          </div>
-
-          <div class="para-que-sirve">
-            <strong>¿Para qué sirve?</strong>
-            ${topic.paraQueSirve || ""}
-          </div>
+          <span class="badge">${clase.grupo}${clase.esLocal ? " · Vista previa local" : ""}</span>
+          <h1 class="lesson-title">${clase.codigo} — ${clase.titulo}</h1>
+          <div class="meta-line">Archivo: <code>${clase.archivoPdf}</code> · Rubén Alberto Ramírez (a.rubenramirez@gmail.com)</div>
+          ${body}
+        </div>
       `;
 
-      if (topic.paginaHtml) {
-        bodyHtml += `
-          <p style="font-size:14px;color:var(--muted);margin-bottom:6px;">
-            Página vinculada: <code>${topic.paginaHtml}</code>
-          </p>
-          <iframe class="page-frame" src="${topic.paginaHtml}" title="${topic.titulo}"></iframe>
-        `;
-      } else if (activeMode === "explicacion") {
-        bodyHtml += `
-          <h3 class="section-heading">Sintaxis</h3>
-          <div class="syntax-box">${topic.sintaxis || ""}</div>
-          <div class="arg-list">
-            ${(topic.argumentos || []).map(a => `
-              <div class="arg-item">
-                <code>${a.arg}</code>
-                <p style="margin-top:4px;color:var(--muted);">${a.desc}</p>
-              </div>
-            `).join("")}
-          </div>
-          <div class="trap-box">
-            <strong>Error frecuente en datos reales:</strong> ${topic.trampaComun || ""}
-          </div>
-        `;
-      } else if (activeMode === "ejemplo") {
-        const ejemplos = topic.ejemplos && topic.ejemplos.length ? topic.ejemplos : null;
-        if (!ejemplos) {
-          bodyHtml += `<p style="font-size:14px;color:var(--muted);">Este tema no tiene tabla de ejemplo cargada.</p>`;
-        } else {
-          const ex = ejemplos[activeExampleIdx] || ejemplos[0];
-          bodyHtml += `
-            <div class="level-bar">
-              ${ejemplos.map((item, idx) => `
-                <button class="level-btn ${idx === activeExampleIdx ? "active" : ""}" data-ex-idx="${idx}">
-                  ${item.nivel}
-                </button>
-              `).join("")}
-            </div>
-            <p style="font-size:15px;margin-bottom:8px;"><strong>Caso:</strong> ${ex.contexto}</p>
-            <table class="data-grid">
-              <thead>
-                <tr>${ex.columnas.map(col => `<th>${col}</th>`).join("")}</tr>
-              </thead>
-              <tbody>
-                ${ex.filas.map(row => `
-                  <tr>${row.map(cell => `<td>${cell}</td>`).join("")}</tr>
-                `).join("")}
-              </tbody>
-            </table>
-            <div class="syntax-box">${ex.formula}</div>
-            <p style="font-size:14px;"><strong>Resultado esperado:</strong> ${ex.resultado}</p>
-            <p style="font-size:14px;color:var(--muted);margin-top:4px;">${ex.explicacion}</p>
-          `;
-        }
-      } else if (activeMode === "ejercicio") {
-        const ej = topic.ejercicio || {};
-        bodyHtml += `
-          <div class="exercise-box">
-            <h3 style="font-size:16px;color:#14532d;margin-bottom:6px;text-decoration:underline;text-underline-offset:3px;">Consigna práctica</h3>
-            <p style="font-size:15px;">${ej.consigna || "Sin consigna cargada."}</p>
-            <button class="btn-mini" id="btnShowHint">Ver pista</button>
-            <button class="btn-mini" id="btnShowSolution">Ver fórmula resuelta</button>
-            <div class="hidden-panel" id="panelHint">
-              <strong>Pista:</strong> ${ej.pista || ""}
-            </div>
-            <div class="hidden-panel" id="panelSolution">
-              <strong>Solución:</strong> <code>${ej.solucion || ""}</code>
-            </div>
-          </div>
-        `;
-      }
-
-      bodyHtml += `</div>`;
-      boardContainer.innerHTML = bodyHtml;
-
-      document.querySelectorAll(".level-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          activeExampleIdx = Number(btn.getAttribute("data-ex-idx"));
-          renderBoard();
-        });
+      const pBtn = document.getElementById("btnPista");
+      const sBtn = document.getElementById("btnSol");
+      if (pBtn) pBtn.addEventListener("click", () => {
+        const el = document.getElementById("panelPista");
+        el.style.display = el.style.display === "block" ? "none" : "block";
       });
-
-      const btnHint = document.getElementById("btnShowHint");
-      const btnSol = document.getElementById("btnShowSolution");
-      if (btnHint) {
-        btnHint.addEventListener("click", () => {
-          const p = document.getElementById("panelHint");
-          p.style.display = p.style.display === "block" ? "none" : "block";
-        });
-      }
-      if (btnSol) {
-        btnSol.addEventListener("click", () => {
-          const p = document.getElementById("panelSolution");
-          p.style.display = p.style.display === "block" ? "none" : "block";
-        });
-      }
+      if (sBtn) sBtn.addEventListener("click", () => {
+        const el = document.getElementById("panelSol");
+        el.style.display = el.style.display === "block" ? "none" : "block";
+      });
     }
 
-    async function cargarTemasExternos() {
-      if (window.location.protocol === "file:") return;
-      try {
-        const resp = await fetch("temas/indice.json?v=" + Date.now(), { cache: "no-store" });
-        if (!resp.ok) return;
-        const externos = await resp.json();
-        if (!Array.isArray(externos) || externos.length === 0) return;
+    async function cargarIndiceYTemas() {
+      statusPill.textContent = "Leyendo temas/indice.json...";
+      const localesActuales = clases.filter(c => c.esLocal);
+      let desdeJson = [];
 
-        const mapa = new Map(CLASES_BASE.map(t => [t.id, t]));
-        externos.forEach(item => {
-          if (item && item.id) mapa.set(item.id, { ...mapa.get(item.id), ...item });
-        });
-        CLASES = Array.from(mapa.values());
-        if (!CLASES.some(c => c.id === activeTopicId)) {
-          activeTopicId = CLASES[0].id;
+      try {
+        const rIdx = await fetch(`${CARPETA_TEMAS}/indice.json?v=${Date.now()}`, { cache: "no-store" });
+        if (rIdx.ok) {
+          const arr = await rIdx.json();
+          if (Array.isArray(arr)) {
+            desdeJson = arr
+              .filter(x => x && x.archivoPdf)
+              .map(x => {
+                const nombre = x.archivoPdf.split("/").pop();
+                const base = parsearNombrePdf(nombre);
+                return { ...base, ...x, esLocal: false };
+              });
+          }
         }
+      } catch (_) {}
+
+      if (desdeJson.length) {
+        clases = ordenarClases([...desdeJson, ...localesActuales]);
+        if (!clases.some(c => c.id === activeId)) activeId = clases[0]?.id || null;
+        statusPill.textContent = `${desdeJson.length} PDF(s) desde indice.json`;
         renderSidebar(topicSearch.value);
         renderBoard();
+      }
+
+      if (window.location.protocol === "file:") {
+        if (!desdeJson.length) statusPill.textContent = "Modo local (file://): usá + Agregar PDFs";
+        renderSidebar(topicSearch.value);
+        renderBoard();
+        return;
+      }
+
+      try {
+        const apiUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${CARPETA_TEMAS}?ref=${REPO_BRANCH}`;
+        const resp = await fetch(apiUrl, { cache: "no-store" });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const entries = await resp.json();
+        const pdfs = Array.isArray(entries)
+          ? entries.filter(item => item.type === "file" && /\.pdf$/i.test(item.name))
+          : [];
+
+        const mapa = new Map(desdeJson.map(c => [c.archivoPdf.toLowerCase(), c]));
+        pdfs.forEach(item => {
+          const ruta = `${CARPETA_TEMAS}/${item.name}`;
+          if (!mapa.has(ruta.toLowerCase())) {
+            mapa.set(ruta.toLowerCase(), { ...parsearNombrePdf(item.name), archivoPdf: ruta, esLocal: false });
+          }
+        });
+
+        clases = ordenarClases([...mapa.values(), ...localesActuales]);
+        if (!clases.some(c => c.id === activeId)) activeId = clases[0]?.id || null;
+        statusPill.textContent = `${mapa.size} PDF(s) sincronizados en /${CARPETA_TEMAS}`;
       } catch (_) {
-        // Mantiene CLASES_BASE si aún no existe temas/indice.json
+        if (!desdeJson.length) statusPill.textContent = "Sin índice remoto: usá + Agregar PDFs";
+      }
+
+      renderSidebar(topicSearch.value);
+      renderBoard();
+    }
+
+    function agregarArchivosLocales(fileList) {
+      if (!fileList || !fileList.length) return;
+      let agregados = 0;
+      for (const file of fileList) {
+        if (!/\.pdf$/i.test(file.name)) continue;
+        const entry = parsearNombrePdf(file.name);
+        entry.id = `local:${file.name.toLowerCase()}`;
+        entry.esLocal = true;
+        blobUrlsLocales.set(entry.id, URL.createObjectURL(file));
+        clases = ordenarClases([...clases.filter(c => c.id !== entry.id), entry]);
+        activeId = entry.id;
+        agregados++;
+      }
+      if (agregados) {
+        statusPill.textContent = `${agregados} PDF(s) agregados en sesión`;
+        activeMode = "pdf";
+        renderSidebar(topicSearch.value);
+        renderBoard();
       }
     }
+
+    function exportarIndiceJson() {
+      const limpio = clases
+        .filter(c => !c.esLocal)
+        .map(({ id, codigo, grupo, titulo, archivoPdf, bancario, comercio, ejercicio, pista, solucion }) => ({
+          id, codigo, grupo, titulo, archivoPdf, bancario, comercio, ejercicio, pista, solucion
+        }));
+      const blob = new Blob([JSON.stringify(limpio, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "indice.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    document.getElementById("btnAddPdfs").addEventListener("click", () => pdfPicker.click());
+    pdfPicker.addEventListener("change", e => { agregarArchivosLocales(e.target.files); e.target.value = ""; });
+    document.getElementById("btnSyncTemas").addEventListener("click", cargarIndiceYTemas);
+    document.getElementById("btnExportJson").addEventListener("click", exportarIndiceJson);
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
 
     document.querySelectorAll(".mode-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        activeMode = btn.getAttribute("data-mode");
+        activeMode = btn.dataset.mode;
         renderBoard();
       });
     });
 
-    topicSearch.addEventListener("input", (e) => renderSidebar(e.target.value));
-    document.getElementById("printPdfBtn").addEventListener("click", () => window.print());
+    topicSearch.addEventListener("input", e => renderSidebar(e.target.value));
     document.getElementById("toggleNavBtn").addEventListener("click", () => sidebar.classList.toggle("open"));
 
-    renderSidebar();
-    renderBoard();
-    cargarTemasExternos();
+    cargarIndiceYTemas();
   </script>
 </body>
 </html>
