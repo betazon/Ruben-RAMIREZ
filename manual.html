@@ -420,13 +420,31 @@
       };
     }
 
+    function claveArchivo(ruta = "") {
+      const nombre = decodeURIComponent(ruta.split("/").pop() || "")
+        .replace(/\.pdf$/i, "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim();
+      return nombre;
+    }
+
+    function numeroOrden(clase) {
+      const m = String(clase.codigo || "").match(/(\d+(?:\.\d+)?)/);
+      if (m) return parseFloat(m[1]);
+      const mNom = String(clase.archivoPdf || "").match(/(?:l|leccion|ficha)?\s*0*(\d+(?:\.\d+)?)/i);
+      return mNom ? parseFloat(mNom[1]) : 9999;
+    }
+
     function ordenarClases(lista) {
       return [...lista].sort((a, b) => {
-        const na = parseFloat(a.codigo);
-        const nb = parseFloat(b.codigo);
-        if (!Number.isNaN(na) && !Number.isNaN(nb) && na !== nb) return na - nb;
-        return a.titulo.localeCompare(b.titulo, "es");
-      });
+      const oa = a._ordenJson ?? numeroOrden(a);
+      const ob = b._ordenJson ?? numeroOrden(b);
+      if (oa !== ob) return oa - ob;
+      return a.titulo.localeCompare(b.titulo, "es");
+    });
     }
 
     function getUrlPdf(clase) {
