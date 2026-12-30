@@ -396,6 +396,23 @@
     const statusPill = document.getElementById("statusPill");
     const pdfPicker = document.getElementById("pdfPicker");
 
+    function claveArchivo(ruta = "") {
+      return decodeURIComponent((ruta.split("/").pop() || ""))
+        .replace(/\.pdf$/i, "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim();
+    }
+
+    function numeroOrden(clase) {
+      const m = String(clase.codigo || "").match(/(\d+(?:\.\d+)?)/);
+      if (m) return parseFloat(m[1]);
+      const mNom = String(clase.archivoPdf || "").match(/(?:l|leccion|ficha)?\s*0*(\d+(?:\.\d+)?)/i);
+      return mNom ? parseFloat(mNom[1]) : 9999;
+    }
+
     function parsearNombrePdf(nombreArchivo) {
       const limpio = decodeURIComponent(nombreArchivo || "clase.pdf");
       const sinExt = limpio.replace(/\.pdf$/i, "").replace(/[_-]+/g, " ").trim();
@@ -420,31 +437,23 @@
       };
     }
 
-    function claveArchivo(ruta = "") {
-      const nombre = decodeURIComponent(ruta.split("/").pop() || "")
-        .replace(/\.pdf$/i, "")
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .replace(/[^a-z0-9]+/g, " ")
-        .trim();
-      return nombre;
-    }
-
-    function numeroOrden(clase) {
-      const m = String(clase.codigo || "").match(/(\d+(?:\.\d+)?)/);
-      if (m) return parseFloat(m[1]);
-      const mNom = String(clase.archivoPdf || "").match(/(?:l|leccion|ficha)?\s*0*(\d+(?:\.\d+)?)/i);
-      return mNom ? parseFloat(mNom[1]) : 9999;
-    }
-
     function ordenarClases(lista) {
       return [...lista].sort((a, b) => {
-      const oa = a._ordenJson ?? numeroOrden(a);
-      const ob = b._ordenJson ?? numeroOrden(b);
-      if (oa !== ob) return oa - ob;
-      return a.titulo.localeCompare(b.titulo, "es");
-    });
+        const oa = typeof a._ordenJson === "number" ? a._ordenJson : 10000 + numeroOrden(a);
+        const ob = typeof b._ordenJson === "number" ? b._ordenJson : 10000 + numeroOrden(b);
+        if (oa !== ob) return oa - ob;
+        return a.titulo.localeCompare(b.titulo, "es");
+      });
+    }
+
+    function ordenarGrupos(visibles) {
+      const minOrden = new Map();
+      visibles.forEach((c, idx) => {
+        const ord = typeof c._ordenJson === "number" ? c._ordenJson : 10000 + numeroOrden(c) + idx * 0.001;
+        const prev = minOrden.get(c.grupo);
+        if (prev === undefined || ord < prev) minOrden.set(c.grupo, ord);
+      });
+      return [...minOrden.entries()].sort((a, b) => a[1] - b[1]).map(([g]) => g);
     }
 
     function getUrlPdf(clase) {
@@ -485,14 +494,14 @@
         return;
       }
 
-      const grupos = [...new Set(visibles.map(c => c.grupo))];
+      const grupos = ordenarGrupos(visibles);
       grupos.forEach(grupo => {
         const h = document.createElement("div");
         h.className = "topic-group-title";
         h.textContent = grupo;
         sidebarList.appendChild(h);
 
-        visibles.filter(c => c.grupo === grupo).forEach(clase => {
+        ordenarClases(visibles.filter(c => c.grupo === grupo)).forEach(clase => {
           const btn = document.createElement("button");
           btn.className = "topic-btn" + (clase.id === activeId ? " active" : "");
           const pill = clase.esLocal
@@ -578,7 +587,7 @@
       });
     }
 
-    async function cargarIndiceYTemas() {
+    async function cargarIndiceYTemas(forzarGitHub = false) {
       statusPill.textContent = "Leyendo temas/indice.json...";
       const localesActuales = clases.filter(c => c.esLocal);
       let desdeJson = [];
@@ -590,25 +599,28 @@
           if (Array.isArray(arr)) {
             desdeJson = arr
               .filter(x => x && x.archivoPdf)
-              .map(x => {
+              .map((x, idx) => {
                 const nombre = x.archivoPdf.split("/").pop();
                 const base = parsearNombrePdf(nombre);
-                return { ...base, ...x, esLocal: false };
+                return { ...base, ...x, _ordenJson: idx, esLocal: false };
               });
           }
         }
       } catch (_) {}
 
-      if (desdeJson.length) {
+      if (desdeJson.length && !forzarGitHub) {
         clases = ordenarClases([...desdeJson, ...localesActuales]);
         if (!clases.some(c => c.id === activeId)) activeId = clases[0]?.id || null;
         statusPill.textContent = `${desdeJson.length} PDF(s) desde indice.json`;
         renderSidebar(topicSearch.value);
         renderBoard();
+        return;
       }
 
       if (window.location.protocol === "file:") {
-        if (!desdeJson.length) statusPill.textContent = "Modo local (file://): usá + Agregar PDFs";
+        statusPill.textContent = desdeJson.length
+          ? `${desdeJson.length} PDF(s) locales`
+          : "Modo local (file://): usá + Agregar PDFs";
         renderSidebar(topicSearch.value);
         renderBoard();
         return;
@@ -623,11 +635,12 @@
           ? entries.filter(item => item.type === "file" && /\.pdf$/i.test(item.name))
           : [];
 
-        const mapa = new Map(desdeJson.map(c => [c.archivoPdf.toLowerCase(), c]));
+        const mapa = new Map(desdeJson.map(c => [claveArchivo(c.archivoPdf), c]));
         pdfs.forEach(item => {
           const ruta = `${CARPETA_TEMAS}/${item.name}`;
-          if (!mapa.has(ruta.toLowerCase())) {
-            mapa.set(ruta.toLowerCase(), { ...parsearNombrePdf(item.name), archivoPdf: ruta, esLocal: false });
+          const clave = claveArchivo(ruta);
+          if (!mapa.has(clave)) {
+            mapa.set(clave, { ...parsearNombrePdf(item.name), archivoPdf: ruta, esLocal: false });
           }
         });
 
@@ -635,7 +648,12 @@
         if (!clases.some(c => c.id === activeId)) activeId = clases[0]?.id || null;
         statusPill.textContent = `${mapa.size} PDF(s) sincronizados en /${CARPETA_TEMAS}`;
       } catch (_) {
-        if (!desdeJson.length) statusPill.textContent = "Sin índice remoto: usá + Agregar PDFs";
+        if (desdeJson.length) {
+          clases = ordenarClases([...desdeJson, ...localesActuales]);
+          statusPill.textContent = `${desdeJson.length} PDF(s) desde indice.json`;
+        } else {
+          statusPill.textContent = "Sin índice remoto: usá + Agregar PDFs";
+        }
       }
 
       renderSidebar(topicSearch.value);
@@ -679,7 +697,7 @@
 
     document.getElementById("btnAddPdfs").addEventListener("click", () => pdfPicker.click());
     pdfPicker.addEventListener("change", e => { agregarArchivosLocales(e.target.files); e.target.value = ""; });
-    document.getElementById("btnSyncTemas").addEventListener("click", cargarIndiceYTemas);
+    document.getElementById("btnSyncTemas").addEventListener("click", () => cargarIndiceYTemas(true));
     document.getElementById("btnExportJson").addEventListener("click", exportarIndiceJson);
     document.getElementById("printBtn").addEventListener("click", () => window.print());
 
@@ -695,7 +713,7 @@
     topicSearch.addEventListener("input", e => renderSidebar(e.target.value));
     document.getElementById("toggleNavBtn").addEventListener("click", () => sidebar.classList.toggle("open"));
 
-    cargarIndiceYTemas();
+    cargarIndiceYTemas(false);
   </script>
 </body>
 </html>
